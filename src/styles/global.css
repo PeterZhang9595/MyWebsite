@@ -57,6 +57,19 @@ button, a { transition: color .18s ease, background-color .18s ease, opacity .18
 .search-results li + li { border-top: 1px solid var(--divider); }
 .search-results a { display: grid; gap: .2rem; padding: .8rem 0; text-decoration: none; }
 .search-results span { color: var(--muted); }
+/* 手机横竖屏和窄窗口的工具行随页面滚动，让正文和锚点独占阅读区域。 */
+@media (max-width: 64rem) {
+  body { min-height: 100svh; }
+  .utility-toolbar {
+    position: static;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    padding: .5rem 1rem 0;
+  }
+  .utility-toolbar a { grid-auto-flow: column; gap: .35rem; }
+  .utility-toolbar a, .utility-toolbar button { min-width: 2.75rem; min-height: 2.75rem; }
+  .site-shell { min-height: auto; padding-top: 1rem; }
+}
 @media (max-width: 880px) { .home-grid { grid-template-columns: 1fr; } .home-main { max-width: none; } .home-aside { position: static; padding-top: 2.5rem; } .illustration { min-height: 320px; } }
-@media (max-width: 560px) { body { font-size: 16px; } .site-shell { padding-top: 4.25rem; } .split-index { grid-template-columns: 1fr; } .section-entry { grid-template-columns: 1fr; } .section-entry__action { justify-self: start; } }
+@media (max-width: 560px) { body { font-size: 16px; } .split-index { grid-template-columns: 1fr; } .section-entry { grid-template-columns: 1fr; } .section-entry__action { justify-self: start; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
