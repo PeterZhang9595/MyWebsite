@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="408" viewBox="0 0 576 408" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>期望效用与确定性等价</title>
+<rect width="576" height="408" rx="10" fill="#faf9f4"/>
+<path d="M62,57 62,333" stroke="#263b40" stroke-width="2"/>
+<path d="M62,333 543,333" stroke="#263b40" stroke-width="2"/>
+<path d="M57,67 62,57" stroke="#263b40" stroke-width="2"/>
+<path d="M67,67 62,57" stroke="#263b40" stroke-width="2"/>
+<path d="M533,328 543,333" stroke="#263b40" stroke-width="2"/>
+<path d="M533,338 543,333" stroke="#263b40" stroke-width="2"/>
+<text x="52" y="44" fill="#263b40" text-anchor="start" font-size="20" font-weight="600">效用</text>
+<text x="543" y="362" fill="#263b40" text-anchor="end" font-size="20" font-weight="600">财富</text>
+<path d="M62,182.45 273.97,182.45" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M208.75,333 208.75,182.45" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M273.97,333 273.97,182.45" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M469.63,333 469.63,82.09" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M78.31,282.82 469.63,82.09" stroke="#ae461e" stroke-width="2.7"/>
+<path d="M62,333 69.01,300.11 76.01,286.48 83.02,276.03 90.02,267.21 97.03,259.45 104.04,252.43 111.04,245.97 118.05,239.96 125.05,234.32 132.06,228.98 139.07,223.9 146.07,219.05 153.08,214.4 160.09,209.92 167.09,205.6 174.1,201.42 181.1,197.37 188.11,193.44 195.12,189.62 202.12,185.89 209.13,182.26 216.13,178.71 223.14,175.24 230.15,171.85 237.15,168.53 244.16,165.27 251.16,162.08 258.17,158.94 265.18,155.86 272.18,152.83 279.19,149.85 286.19,146.92 293.2,144.04 300.21,141.19 307.21,138.39 314.22,135.63 321.23,132.91 328.23,130.22 335.24,127.57 342.24,124.96 349.25,122.37 356.26,119.82 363.26,117.3 370.27,114.8 377.27,112.34 384.28,109.9 391.29,107.49 398.29,105.1 405.3,102.74 412.3,100.4 419.31,98.09 426.32,95.79 433.32,93.52 440.33,91.28 447.34,89.05 454.34,86.84 461.35,84.65 468.35,82.48 475.36,80.33 482.37,78.2 489.37,76.09 496.38,73.99 503.38,71.91 510.39,69.84" stroke="#006b67" stroke-width="3.6" fill="none"/>
+<circle cx="78.31" cy="282.82" r="6" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<circle cx="469.63" cy="82.09" r="6" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<circle cx="208.75" cy="182.45" r="7" fill="#006b67" stroke="#faf9f4" stroke-width="2"/>
+<circle cx="273.97" cy="182.45" r="7" fill="#ae461e" stroke="#faf9f4" stroke-width="2"/>
+<text x="204.75" y="165.45" fill="#006b67" text-anchor="end" font-size="20" font-weight="600">CE</text>
+<text x="283.97" y="205.45" fill="#ae461e" text-anchor="start" font-size="20" font-weight="600">EU = 6</text>
+<text x="457.63" y="67.09" fill="#263b40" text-anchor="end" font-size="20">(100, 10)</text>
+<text x="94.31" y="300.82" fill="#263b40" text-anchor="start" font-size="20">(4, 2)</text>
+<text x="50" y="188.45" fill="#50656a" text-anchor="end" font-size="19">6</text>
+<text x="208.75" y="359" fill="#006b67" text-anchor="middle" font-size="19">36</text>
+<text x="273.97" y="359" fill="#ae461e" text-anchor="middle" font-size="19">52</text>
+<text x="469.63" y="359" fill="#50656a" text-anchor="middle" font-size="19">100</text>
+<text x="203.82" y="386" fill="#006b67" text-anchor="end" font-size="18">确定性等价</text>
+<text x="268.97" y="386" fill="#ae461e" text-anchor="start" font-size="18">期望财富</text>
+</svg>

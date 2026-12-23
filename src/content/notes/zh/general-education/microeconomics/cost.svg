@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="407" viewBox="0 0 576 407" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>短期停产和长期退出</title>
+<rect width="576" height="407" rx="10" fill="#faf9f4"/>
+<path d="M65,55 65,355" stroke="#263b40" stroke-width="2"/>
+<path d="M65,355 539,355" stroke="#263b40" stroke-width="2"/>
+<path d="M60,65 65,55" stroke="#263b40" stroke-width="2"/>
+<path d="M70,65 65,55" stroke="#263b40" stroke-width="2"/>
+<path d="M529,350 539,355" stroke="#263b40" stroke-width="2"/>
+<path d="M529,360 539,355" stroke="#263b40" stroke-width="2"/>
+<text x="55" y="42" fill="#263b40" text-anchor="start" font-size="20" font-weight="600">成本、价格</text>
+<text x="539" y="384" fill="#263b40" text-anchor="end" font-size="20" font-weight="600">产量</text>
+<path d="M280.45,355 280.45,205" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M65,205 280.45,205" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M194.27,355 194.27,265" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M65,265 495.91,265" stroke="#50656a" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M126.4,70.47 132.18,91.07 137.95,108.1 143.73,122.34 149.5,134.35 155.27,144.57 161.05,153.32 166.82,160.85 172.59,167.36 178.37,173 184.14,177.9 189.91,182.15 195.69,185.86 201.46,189.08 207.23,191.88 213.01,194.3 218.78,196.39 224.55,198.18 230.33,199.71 236.1,201 241.87,202.07 247.65,202.95 253.42,203.65 259.2,204.19 264.97,204.58 270.74,204.84 276.52,204.97 282.29,204.99 288.06,204.91 293.84,204.73 299.61,204.46 305.38,204.1 311.16,203.67 316.93,203.16 322.7,202.59 328.48,201.95 334.25,201.26 340.02,200.51 345.8,199.71 351.57,198.86 357.34,197.96 363.12,197.02 368.89,196.04 374.67,195.02 380.44,193.97 386.21,192.88 391.99,191.76 397.76,190.61 403.53,189.42 409.31,188.21 415.08,186.98 420.85,185.72 426.63,184.43 432.4,183.13 438.17,181.8 443.95,180.45 449.72,179.08 455.49,177.69 461.27,176.28 467.04,174.86 472.82,173.42 478.59,171.96 484.36,170.49 490.14,169 495.91,167.5" stroke="#006b67" stroke-width="3.4" fill="none"/>
+<path d="M65,355 465.75,76" stroke="#ae461e" stroke-width="3.2"/>
+<path d="M65,355 495.91,205" stroke="#72519d" stroke-width="3.2"/>
+<text x="53" y="211" fill="#50656a" text-anchor="end" font-size="19">20</text>
+<text x="53" y="271" fill="#50656a" text-anchor="end" font-size="19">12</text>
+<text x="194.27" y="381" fill="#50656a" text-anchor="middle" font-size="19">6</text>
+<text x="280.45" y="381" fill="#50656a" text-anchor="middle" font-size="19">10</text>
+<circle cx="280.45" cy="205" r="7" fill="#006b67" stroke="#faf9f4" stroke-width="2"/>
+<circle cx="194.27" cy="265" r="7" fill="#ae461e" stroke="#faf9f4" stroke-width="2"/>
+<text x="437.82" y="88" fill="#ae461e" text-anchor="end" font-size="21" font-weight="600">MC</text>
+<text x="474.36" y="153.5" fill="#006b67" text-anchor="middle" font-size="21" font-weight="600">AC</text>
+<text x="488.36" y="234.5" fill="#72519d" text-anchor="middle" font-size="21" font-weight="600">AVC</text>
+<text x="474.36" y="290" fill="#50656a" text-anchor="middle" font-size="20">p = 12</text>
+</svg>

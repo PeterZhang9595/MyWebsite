@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="370" viewBox="0 0 576 370" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>进入博弈与不可信的威胁</title>
+<rect width="576" height="370" rx="10" fill="#faf9f4"/>
+<text x="30" y="36" fill="#50656a" text-anchor="start" font-size="19">收益顺序为（新企业，原企业）</text>
+<path d="M78,200 286,94" stroke="#50656a" stroke-width="2.8"/>
+<path d="M78,200 286,258" stroke="#006b67" stroke-width="3.4"/>
+<path d="M286,258 446,184" stroke="#50656a" stroke-width="2.8"/>
+<path d="M286,258 446,325" stroke="#006b67" stroke-width="3.4"/>
+<circle cx="78" cy="200" r="8" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<circle cx="286" cy="258" r="8" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<circle cx="286" cy="94" r="6" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<text x="304" y="102" fill="#263b40" text-anchor="start" font-size="22" font-weight="600">(0, 5)</text>
+<circle cx="446" cy="184" r="6" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<text x="464" y="192" fill="#263b40" text-anchor="start" font-size="22" font-weight="600">(−1, −1)</text>
+<circle cx="446" cy="325" r="6" fill="#006b67" stroke="#faf9f4" stroke-width="2"/>
+<text x="464" y="333" fill="#006b67" text-anchor="start" font-size="22" font-weight="600">(2, 2)</text>
+<text x="64" y="169" fill="#263b40" text-anchor="middle" font-size="22" font-weight="600">新企业</text>
+<text x="285" y="297" fill="#263b40" text-anchor="middle" font-size="22" font-weight="600">原企业</text>
+<text x="172" y="110" fill="#50656a" text-anchor="middle" font-size="20">不进入</text>
+<text x="164" y="262" fill="#006b67" text-anchor="middle" font-size="21" font-weight="600">进入</text>
+<text x="356" y="186" fill="#50656a" text-anchor="middle" font-size="20">价格战</text>
+<text x="381" y="266" fill="#006b67" text-anchor="middle" font-size="21" font-weight="600">容纳</text>
+</svg>

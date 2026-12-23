@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="415" viewBox="0 0 576 415" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>从量税下的剩余、税收与无谓损失</title>
+<rect width="576" height="415" rx="10" fill="#faf9f4"/>
+<polygon points="64,85.27 231.65,170.09 64,170.09" fill="#d3ebe6"/>
+<polygon points="64,311.45 64,226.64 231.65,226.64" fill="#e4dbed"/>
+<polygon points="64,226.64 231.65,226.64 231.65,170.09 64,170.09" fill="#e4e4d9"/>
+<polygon points="231.65,226.64 231.65,170.09 287.53,198.36" fill="#eda16f"/>
+<path d="M64,57 64,368" stroke="#263b40" stroke-width="2"/>
+<path d="M64,368 539,368" stroke="#263b40" stroke-width="2"/>
+<path d="M59,67 64,57" stroke="#263b40" stroke-width="2"/>
+<path d="M69,67 64,57" stroke="#263b40" stroke-width="2"/>
+<path d="M529,363 539,368" stroke="#263b40" stroke-width="2"/>
+<path d="M529,373 539,368" stroke="#263b40" stroke-width="2"/>
+<text x="54" y="44" fill="#263b40" text-anchor="start" font-size="20" font-weight="600">价格</text>
+<text x="539" y="397" fill="#263b40" text-anchor="end" font-size="20" font-weight="600">数量</text>
+<text x="52" y="317.45" fill="#50656a" text-anchor="end" font-size="19">20</text>
+<text x="52" y="232.64" fill="#50656a" text-anchor="end" font-size="19">50</text>
+<text x="52" y="204.36" fill="#50656a" text-anchor="end" font-size="19">60</text>
+<text x="52" y="176.09" fill="#50656a" text-anchor="end" font-size="19">70</text>
+<text x="52" y="91.27" fill="#50656a" text-anchor="end" font-size="19">100</text>
+<path d="M287.53,368 287.53,198.36" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M231.65,368 231.65,226.64" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M64,198.36 287.53,198.36" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M64,226.64 231.65,226.64" stroke="#50656a" stroke-width="1.5"/>
+<path d="M64,170.09 231.65,170.09" stroke="#50656a" stroke-width="1.5"/>
+<path d="M231.65,226.64 231.65,170.09" stroke="#263b40" stroke-width="2.4"/>
+<path d="M64,85.27 499.88,305.8" stroke="#006b67" stroke-width="3.5"/>
+<path d="M64,311.45 499.88,90.93" stroke="#72519d" stroke-width="3.5"/>
+<circle cx="231.65" cy="226.64" r="6" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<circle cx="231.65" cy="170.09" r="6" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<circle cx="287.53" cy="198.36" r="6" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<text x="231.65" y="394" fill="#50656a" text-anchor="middle" font-size="19">30</text>
+<text x="287.53" y="394" fill="#50656a" text-anchor="middle" font-size="19">40</text>
+<text x="468.12" y="99.41" fill="#72519d" text-anchor="end" font-size="20" font-weight="600">供给</text>
+<text x="471.12" y="326.32" fill="#006b67" text-anchor="end" font-size="20" font-weight="600">需求</text>
+<text x="108.71" y="144.99" fill="#006b67" text-anchor="middle" font-size="20" font-weight="600">CS</text>
+<text x="108.71" y="262.74" fill="#72519d" text-anchor="middle" font-size="20" font-weight="600">PS</text>
+<text x="147.82" y="193.36" fill="#263b40" text-anchor="middle" font-size="18" font-weight="600">税收</text>
+<path d="M259.59,195.54 343.41,184.23" stroke="#ae461e" stroke-width="1.7"/>
+<text x="351.41" y="191.23" fill="#ae461e" text-anchor="start" font-size="19" font-weight="600">无谓损失</text>
+</svg>

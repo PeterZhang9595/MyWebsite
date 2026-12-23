@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="462" viewBox="0 0 576 462" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>禀赋、均衡与契约曲线</title>
+<rect width="576" height="462" rx="10" fill="#faf9f4"/>
+<path d="M112,398 112,64" stroke="#263b40" stroke-width="2"/>
+<path d="M112,398 446,398" stroke="#263b40" stroke-width="2"/>
+<path d="M446,398 446,64" stroke="#263b40" stroke-width="2"/>
+<path d="M112,64 446,64" stroke="#263b40" stroke-width="2"/>
+<path d="M112,398 446,64" stroke="#72519d" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M112,64 446,398" stroke="#263b40" stroke-width="2.4"/>
+<path d="M195.5,64 199.41,78.96 203.33,92.63 207.24,105.18 211.16,116.74 215.07,127.42 218.98,137.32 222.9,146.52 226.81,155.09 230.73,163.1 234.64,170.6 238.55,177.63 242.47,184.24 246.38,190.47 250.3,196.34 254.21,201.89 258.13,207.14 262.04,212.12 265.95,216.85 269.87,221.34 273.78,225.61 277.7,229.69 281.61,233.57 285.52,237.28 289.44,240.82 293.35,244.22 297.27,247.46 301.18,250.58 305.09,253.57 309.01,256.44 312.92,259.19 316.84,261.85 320.75,264.4 324.66,266.86 328.58,269.23 332.49,271.51 336.41,273.72 340.32,275.85 344.23,277.91 348.15,279.9 352.06,281.83 355.98,283.69 359.89,285.49 363.8,287.24 367.72,288.94 371.63,290.58 375.55,292.18 379.46,293.73 383.38,295.23 387.29,296.69 391.2,298.11 395.12,299.49 399.03,300.84 402.95,302.14 406.86,303.42 410.77,304.66 414.69,305.86 418.6,307.04 422.52,308.18 426.43,309.3 430.34,310.39 434.26,311.46 438.17,312.5 442.09,313.51 446,314.5" stroke="#006b67" stroke-width="3.4" fill="none"/>
+<path d="M112,147.5 115.91,148.49 119.83,149.5 123.74,150.54 127.66,151.61 131.57,152.7 135.48,153.82 139.4,154.96 143.31,156.14 147.23,157.34 151.14,158.58 155.05,159.86 158.97,161.16 162.88,162.51 166.8,163.89 170.71,165.31 174.63,166.77 178.54,168.27 182.45,169.82 186.37,171.42 190.28,173.06 194.2,174.76 198.11,176.51 202.02,178.31 205.94,180.17 209.85,182.1 213.77,184.09 217.68,186.15 221.59,188.28 225.51,190.49 229.42,192.77 233.34,195.14 237.25,197.6 241.16,200.15 245.08,202.81 248.99,205.56 252.91,208.43 256.82,211.42 260.73,214.54 264.65,217.78 268.56,221.18 272.48,224.72 276.39,228.43 280.3,232.31 284.22,236.39 288.13,240.66 292.05,245.15 295.96,249.88 299.88,254.86 303.79,260.11 307.7,265.66 311.62,271.53 315.53,277.76 319.45,284.37 323.36,291.4 327.27,298.9 331.19,306.91 335.1,315.48 339.02,324.68 342.93,334.58 346.84,345.26 350.76,356.82 354.67,369.37 358.59,383.04 362.5,398" stroke="#ae461e" stroke-width="3.4" fill="none"/>
+<path d="M379.2,398 379.2,331.2" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M112,331.2 379.2,331.2" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<circle cx="279" cy="231" r="7" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<circle cx="379.2" cy="331.2" r="7" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<text x="279" y="216" fill="#263b40" text-anchor="middle" font-size="22" font-weight="600">E</text>
+<text x="395.2" y="331.2" fill="#263b40" text-anchor="start" font-size="22" font-weight="600">W</text>
+<text x="97" y="421" fill="#006b67" text-anchor="end" font-size="23" font-weight="600">我</text>
+<text x="462" y="56" fill="#ae461e" text-anchor="start" font-size="23" font-weight="600">你</text>
+<text x="278" y="440" fill="#006b67" text-anchor="middle" font-size="20" font-weight="600">我的面包 →</text>
+<text x="278" y="34" fill="#ae461e" text-anchor="middle" font-size="20" font-weight="600">← 你的面包</text>
+<text x="68" y="158" fill="#006b67" text-anchor="middle" font-size="20">↑</text>
+<text x="68" y="186" fill="#006b67" text-anchor="middle" font-size="20">我</text>
+<text x="68" y="212" fill="#006b67" text-anchor="middle" font-size="20">的</text>
+<text x="68" y="238" fill="#006b67" text-anchor="middle" font-size="20">咖</text>
+<text x="68" y="264" fill="#006b67" text-anchor="middle" font-size="20">啡</text>
+<text x="505" y="192" fill="#ae461e" text-anchor="middle" font-size="20">你</text>
+<text x="505" y="218" fill="#ae461e" text-anchor="middle" font-size="20">的</text>
+<text x="505" y="244" fill="#ae461e" text-anchor="middle" font-size="20">咖</text>
+<text x="505" y="270" fill="#ae461e" text-anchor="middle" font-size="20">啡</text>
+<text x="505" y="300" fill="#ae461e" text-anchor="middle" font-size="20">↓</text>
+<text x="379.2" y="424" fill="#50656a" text-anchor="middle" font-size="19">8</text>
+<text x="100" y="337.2" fill="#50656a" text-anchor="end" font-size="19">2</text>
+<text x="363.2" y="122.8" fill="#72519d" text-anchor="end" font-size="19" font-weight="600">契约曲线</text>
+</svg>

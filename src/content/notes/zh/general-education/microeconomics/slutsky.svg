@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="423" viewBox="0 0 576 423" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>面包涨价的替代效应和收入效应</title>
+<rect width="576" height="423" rx="10" fill="#faf9f4"/>
+<path d="M174,29 204,29" stroke="#50656a" stroke-width="3"/>
+<text x="214" y="36" fill="#50656a" text-anchor="start" font-size="19" font-weight="600">原预算</text>
+<path d="M296,29 326,29" stroke="#72519d" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="336" y="36" fill="#72519d" text-anchor="start" font-size="19" font-weight="600">补差价</text>
+<path d="M422,29 452,29" stroke="#006b67" stroke-width="3"/>
+<text x="462" y="36" fill="#006b67" text-anchor="start" font-size="19" font-weight="600">新预算</text>
+<path d="M67,61 67,373" stroke="#263b40" stroke-width="2"/>
+<path d="M67,373 532,373" stroke="#263b40" stroke-width="2"/>
+<path d="M62,71 67,61" stroke="#263b40" stroke-width="2"/>
+<path d="M72,71 67,61" stroke="#263b40" stroke-width="2"/>
+<path d="M522,368 532,373" stroke="#263b40" stroke-width="2"/>
+<path d="M522,378 532,373" stroke="#263b40" stroke-width="2"/>
+<text x="57" y="48" fill="#263b40" text-anchor="start" font-size="20" font-weight="600">咖啡</text>
+<text x="532" y="402" fill="#263b40" text-anchor="end" font-size="20" font-weight="600">面包</text>
+<path d="M67,232.6 216.46,232.6" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M67,279.4 266.29,279.4" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M166.64,373 166.64,279.4" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="166.64" y="399" fill="#006b67" text-anchor="middle" font-size="19">3</text>
+<path d="M216.46,373 216.46,232.6" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="216.46" y="399" fill="#72519d" text-anchor="middle" font-size="19">4.5</text>
+<path d="M266.29,373 266.29,279.4" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="266.29" y="399" fill="#263b40" text-anchor="middle" font-size="19">6</text>
+<text x="55" y="285.4" fill="#50656a" text-anchor="end" font-size="19">6</text>
+<text x="55" y="238.6" fill="#50656a" text-anchor="end" font-size="19">9</text>
+<text x="55" y="191.8" fill="#50656a" text-anchor="end" font-size="19">12</text>
+<text x="55" y="98.2" fill="#50656a" text-anchor="end" font-size="19">18</text>
+<text x="365.93" y="399" fill="#50656a" text-anchor="middle" font-size="19">9</text>
+<text x="465.57" y="399" fill="#50656a" text-anchor="middle" font-size="19">12</text>
+<path d="M67,185.8 465.57,373" stroke="#50656a" stroke-width="2.8"/>
+<path d="M67,92.2 365.93,373" stroke="#72519d" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M67,185.8 266.29,373" stroke="#006b67" stroke-width="3"/>
+<circle cx="166.64" cy="279.4" r="7" fill="#006b67" stroke="#faf9f4" stroke-width="2"/>
+<text x="181.64" y="270.4" fill="#006b67" text-anchor="start" font-size="23" font-weight="600">C</text>
+<circle cx="216.46" cy="232.6" r="7" fill="#72519d" stroke="#faf9f4" stroke-width="2"/>
+<text x="231.46" y="223.6" fill="#72519d" text-anchor="start" font-size="23" font-weight="600">B</text>
+<circle cx="266.29" cy="279.4" r="7" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<text x="281.29" y="270.4" fill="#263b40" text-anchor="start" font-size="23" font-weight="600">A</text>
+</svg>

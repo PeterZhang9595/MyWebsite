@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="431" viewBox="0 0 576 431" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>同时定产量与先后定产量</title>
+<rect width="576" height="431" rx="10" fill="#faf9f4"/>
+<path d="M66,56 66,366" stroke="#263b40" stroke-width="2"/>
+<path d="M66,366 536,366" stroke="#263b40" stroke-width="2"/>
+<path d="M61,66 66,56" stroke="#263b40" stroke-width="2"/>
+<path d="M71,66 66,56" stroke="#263b40" stroke-width="2"/>
+<path d="M526,361 536,366" stroke="#263b40" stroke-width="2"/>
+<path d="M526,371 536,366" stroke="#263b40" stroke-width="2"/>
+<text x="56" y="43" fill="#263b40" text-anchor="start" font-size="20" font-weight="600">第二家产量</text>
+<text x="536" y="395" fill="#263b40" text-anchor="end" font-size="20" font-weight="600"></text>
+<text x="535" y="416" fill="#263b40" text-anchor="end" font-size="20" font-weight="600">第一家产量</text>
+<path d="M66,273 200.29,273" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M200.29,366 200.29,273" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="54" y="279" fill="#50656a" text-anchor="end" font-size="19">30</text>
+<text x="200.29" y="392" fill="#50656a" text-anchor="middle" font-size="19">30</text>
+<path d="M66,296.25 267.43,296.25" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M267.43,366 267.43,296.25" stroke="#879694" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="54" y="302.25" fill="#50656a" text-anchor="end" font-size="19">22.5</text>
+<text x="267.43" y="392" fill="#50656a" text-anchor="middle" font-size="19">45</text>
+<text x="468.86" y="392" fill="#50656a" text-anchor="middle" font-size="19">90</text>
+<text x="54" y="93" fill="#50656a" text-anchor="end" font-size="19">90</text>
+<text x="54" y="232.5" fill="#50656a" text-anchor="end" font-size="19">45</text>
+<path d="M66,87 267.43,366" stroke="#006b67" stroke-width="3.4"/>
+<path d="M267.43,366 504.67,366" stroke="#006b67" stroke-width="3.4"/>
+<path d="M66,226.5 468.86,366" stroke="#ae461e" stroke-width="3.4"/>
+<path d="M66,87 66,65.3" stroke="#ae461e" stroke-width="3.4"/>
+<circle cx="200.29" cy="273" r="7" fill="#263b40" stroke="#faf9f4" stroke-width="2"/>
+<circle cx="267.43" cy="296.25" r="7" fill="#ae461e" stroke="#faf9f4" stroke-width="2"/>
+<text x="205.29" y="258" fill="#263b40" text-anchor="start" font-size="22" font-weight="600">N</text>
+<text x="269.43" y="281.25" fill="#ae461e" text-anchor="start" font-size="22" font-weight="600">S</text>
+<text x="145.14" y="175" fill="#006b67" text-anchor="start" font-size="20" font-weight="600">第一家的最优反应</text>
+<text x="392.76" y="283.7" fill="#ae461e" text-anchor="middle" font-size="20" font-weight="600">第二家的最优反应</text>
+</svg>
