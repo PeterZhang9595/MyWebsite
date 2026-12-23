@@ -81,6 +81,21 @@ test('超长单行代码横向滚动而非折行', async ({ page }) => {
   expect(overflow.scroll).toBeGreaterThan(overflow.client);
 });
 
+test('行内上下标和独立公式的运算符上下限使用缩小字号', async ({ page }) => {
+  await page.goto('notes/rich-content/');
+  // 用行内 E = mc² 和独立公式中的求和上下限检查实际排版。
+  // HTML 与样式来自不同版本的 KaTeX 时，公式仍可见，但脚标会恢复为正文字号。
+  for (const selector of ['p .msupsub', '.katex-display .op-limits']) {
+    const script = page.locator(`.prose ${selector} .mtight`).first();
+    await expect(script).toBeVisible();
+    const ratio = await script.evaluate((el) => {
+      const math = el.closest('.katex')!;
+      return parseFloat(getComputedStyle(el).fontSize) / parseFloat(getComputedStyle(math).fontSize);
+    });
+    expect(ratio, selector).toBeCloseTo(0.7, 2);
+  }
+});
+
 test('独立公式渲染并支持超宽横向滚动', async ({ page }) => {
   await page.goto('notes/rich-content/');
   const displays = page.locator('.prose .katex-display');

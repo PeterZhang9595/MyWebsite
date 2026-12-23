@@ -27,7 +27,7 @@
     "@astrojs/mdx": "8.0.0",
     "@astrojs/sitemap": "3.7.4",
     "astro": "7.2.10",
-    "katex": "0.18.5",
+    "katex": "0.16.47",
     "@lucide/astro": "1.40.0",
     "rehype-katex": "7.0.1",
     "remark-math": "6.0.0",

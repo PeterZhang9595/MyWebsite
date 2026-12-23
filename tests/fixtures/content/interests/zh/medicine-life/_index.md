@@ -18,7 +18,7 @@ cards:
       下面这条公式刻意超出 68ch 窄栏，用来验证横向滚动而不是把浮层撑宽：
 
       $$
-      \hat{\nabla}_\theta J(\theta) \approx \frac{1}{N} \sum_{i=1}^{N} \sum_{t=0}^{T-1} \nabla_\theta \log \pi_\theta\left(a_{i,t} \mid s_{i,t}\right) \left( \sum_{t'=t}^{T-1} \gamma^{t'-t} r_{i,t'} - b(s_{i,t}) \right)
+      \hat{\nabla}_\theta J(\theta) \approx \frac{1}{N} \sum_{i=1}^{N} \sum_{t=0}^{T-1} \nabla_\theta \log \pi_\theta\left(a_{i,t} \mid s_{i,t}\right) \left( \sum_{t'=t}^{T-1} \gamma^{t'-t} r_{i,t'} - b(s_{i,t}) \right) + \lambda \nabla_\theta \mathcal{H}\left(\pi_\theta(\cdot\mid s_0)\right)
       $$
 
       ![Fixture 背面图](/social/default.png)

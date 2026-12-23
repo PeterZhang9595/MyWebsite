@@ -189,6 +189,10 @@ Astro 原计划使用 `7.3.0`，但该版本的 Image 插件会导入未公开�
 
 pnpm 11.25 的依赖构建许可保存在 `pnpm-workspace.yaml`，允许 `esbuild` 和 `sharp` 执行必要安装脚本。当前 Codex 进程可能仍需要临时刷新 PATH，并设置 `ASTRO_TELEMETRY_DISABLED=1` 以避免沙箱外写入。
 
+### 公式排版（2026-12-23）
+
+正文与兴趣页共用 `rehype-katex` 7.0.1，生成公式 HTML 的 KaTeX 和 `src/styles/prose.css` 引入的样式统一使用 `0.16.47`。单独升级样式可能导致类名不匹配，脚标和运算符上下限会放大到主字号。升级时同时检查这两处版本，并运行 `tests/e2e/prose-styling.spec.ts` 中的字号测试。
+
 项目验证命令：
 
 ```powershell

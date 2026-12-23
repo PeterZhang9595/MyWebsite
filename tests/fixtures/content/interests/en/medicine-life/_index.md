@@ -18,7 +18,7 @@ cards:
       The formula below is deliberately wider than the 68ch column, to verify horizontal scrolling instead of widening the overlay:
 
       $$
-      \hat{\nabla}_\theta J(\theta) \approx \frac{1}{N} \sum_{i=1}^{N} \sum_{t=0}^{T-1} \nabla_\theta \log \pi_\theta\left(a_{i,t} \mid s_{i,t}\right) \left( \sum_{t'=t}^{T-1} \gamma^{t'-t} r_{i,t'} - b(s_{i,t}) \right)
+      \hat{\nabla}_\theta J(\theta) \approx \frac{1}{N} \sum_{i=1}^{N} \sum_{t=0}^{T-1} \nabla_\theta \log \pi_\theta\left(a_{i,t} \mid s_{i,t}\right) \left( \sum_{t'=t}^{T-1} \gamma^{t'-t} r_{i,t'} - b(s_{i,t}) \right) + \lambda \nabla_\theta \mathcal{H}\left(\pi_\theta(\cdot\mid s_0)\right)
       $$
 
       ![Fixture back image](/social/default.png)
