@@ -14,7 +14,7 @@ test('富文本卡片在构建期编译进 template', async ({ page }) => {
   await expect(card).toBeVisible();
 
   const rich = await card.evaluate((el) => {
-    const template = el.querySelector('template[data-body-rich]');
+    const template = el.querySelector<HTMLTemplateElement>('template[data-body-rich]');
     if (!template || !template.content) return null;
     return {
       img: template.content.querySelector('img[src$="social/default.png"]') !== null,
