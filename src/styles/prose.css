@@ -49,7 +49,8 @@
 .article-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--muted); font: .85rem/1.4 var(--ui); margin-bottom: 2rem; }
 .prose { max-width: 72ch; }
 /* 复习笔记里的两种马克笔。换行时每行单独落笔，保留原文字色和公式的字号。 */
-.prose mark:is(.study-point, .writing-progress) {
+.prose mark:is(.study-point, .writing-progress),
+.prose .study-formula .katex-display > .katex {
   --ink: #ffeb72;
   color: inherit;
   background: linear-gradient(179.6deg, transparent 11%, var(--ink) 17% 88%, transparent 93%);
@@ -57,8 +58,16 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+/* 黄标跟随公式实际宽度，外层仍负责窄屏滚动。 */
+.prose .study-formula .katex-display > .katex {
+  width: max-content;
+  margin-inline: auto;
+  padding: .14em .25em;
+  background-image: linear-gradient(179.6deg, transparent 1%, var(--ink) 5% 95%, transparent 99%);
+}
 .prose mark.writing-progress { --ink: #a9f1c1; }
-[data-theme='dark'] .prose mark.study-point { --ink: #64531a; }
+[data-theme='dark'] .prose mark.study-point,
+[data-theme='dark'] .prose .study-formula .katex-display > .katex { --ink: #64531a; }
 [data-theme='dark'] .prose mark.writing-progress { --ink: #20543e; }
 .prose summary:has(mark.writing-progress) { cursor: pointer; }
 .prose h2, .prose h3 { color: var(--heading); line-height: 1.3; margin-top: 2.3em; }
