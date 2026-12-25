@@ -11,6 +11,19 @@ tests/artifacts/**
 .DS_Store
 Thumbs.db
 .pnpm-store/
+# 本机编辑工具和私稿不得进入公开仓库，公开文章保留在 src/content/notes/
+/content-inbox/
+/[Nn]otes/
+/[Ww]riting[Ss]tudio/
+/tools/studio/
+/tests/studio/
+/backups/
+**/.history/
+/website-private-archive*/
+*.bundle
+/.env
+/.env.*
+!/.env.example
 # fixture 构建可能残留的输出目录（正常已重定向到系统临时目录）
 site/
 dist-fixtures/
