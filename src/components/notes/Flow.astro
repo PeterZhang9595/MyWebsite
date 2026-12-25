@@ -1,0 +1,30 @@
+---
+const paths = Array.from({length:34},(_,i)=>{
+  const angle=i*Math.PI/17;
+  const points=Array.from({length:64},(_,step)=>{
+    const a=angle+step*.101;
+    const r=(211+14*Math.sin(angle*3))*Math.exp(-step*.044);
+    return [255+r*Math.cos(a),133+.46*r*Math.sin(a)-.15*r*Math.cos(a)].map(v=>v.toFixed(1)).join(',');
+  });
+  return 'M'+points.join(' ');
+});
+let seed=41;
+const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+const dots=Array.from({length:410},()=>{
+  const a=rand()*Math.PI*2,r=235*Math.sqrt(rand());
+  return {x:(255+r*Math.cos(a)).toFixed(1),y:(132+r*(.49*Math.sin(a)-.14*Math.cos(a))).toFixed(1),radius:(.35+rand()*.9).toFixed(1)};
+});
+---
+<svg class="nb-flow" viewBox="0 0 510 265" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
+  <g stroke="none" fill="currentColor" opacity=".34">{dots.map(d=><circle cx={d.x} cy={d.y} r={d.radius}/>)}</g>
+  {paths.map((d,i)=><path d={d} stroke-width={i%4===0?1:.75} opacity={.2+(i%4)*.13} stroke-dasharray={i%3===0?'2 4':undefined}/>)}
+  <g transform="translate(300 64) rotate(-12)" stroke-width="1.8" fill="var(--bg)">
+    <path d="M-36 3L-5 -23L32 5Z"/><path d="M-5 -23L-11 7L25 5Z" fill="var(--terminal-highlight)"/>
+    <path d="M-51 -6L0 4L48 -6L28 18H-31Z"/>
+    <path d="M0 4L48 -6L28 18H-31Z" fill="var(--terminal-highlight)"/>
+    <path d="M-31 18L0 4L28 18M-5 -23L-11 2M-27 24h42m6 0h9"/>
+  </g>
+  <path d="M168 132Q135 187 63 187"/>
+  <circle cx="168" cy="132" r="2.7" stroke="none" fill="var(--rust)"/>
+  <text x="16" y="192" font-family="Georgia,serif" font-size="16" font-style="italic" fill="currentColor" stroke="none">uₜ(x)</text>
+</svg>

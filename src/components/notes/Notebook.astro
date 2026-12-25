@@ -1,0 +1,150 @@
+---
+import {render} from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import ArticleMeta from '../content/ArticleMeta.astro';
+import {loadPublicContent,findTranslatedItem,directChildren,type ContentItem} from '../../lib/content-repository';
+import {indexNotes,parentOf,noteDate} from '../../lib/notebook';
+import {contentSegments} from '../../lib/content-navigation';
+import {contentPath,withBase} from '../../lib/urls';
+import {buildAlternates} from '../../lib/seo';
+import type {Lang} from '../../lib/types';
+import Archive from './Archive.astro';
+import Flow from './Flow.astro';
+import '../../styles/notebook.css';
+
+interface Props {lang:Lang; item?:ContentItem; archive?:boolean}
+const {lang,item,archive=false}=Astro.props;
+const zh=lang==='zh', other=zh?'en':'zh';
+const items=await loadPublicContent('notes',lang);
+const index=indexNotes(items);
+const home=!item&&!archive;
+const article=!!item&&!item.isDirectory;
+const slug=item?.data.slug??(archive?'notes/archive':'notes');
+const href=(path:string)=>withBase(contentPath(lang,path));
+const title=item?.data.title??(archive?(zh?'笔记归档':'Archive'):(zh?'自学笔记':'Study notes'));
+const description=item?.data.description??(zh?'课程、推导与学习札记':'Courses, derivations and study notes');
+const translation=item?await findTranslatedItem(item,'notes',other):null;
+const languageHref=contentPath(other,item?translation?.data.slug??'notes':slug);
+const canonicalPath=contentPath(lang,slug);
+const alternates=item&&!translation?[]:buildAlternates(zh?canonicalPath:languageHref,zh?languageHref:canonicalPath);
+const segments=contentSegments(lang,'notes',slug,title);
+const ancestors=slug.split('/');
+segments.forEach((segment,i)=>{
+  if(i>1 && segment.href)segment.label=items.find(row=>row.data.slug===ancestors.slice(0,i).join('/'))?.data.title??segment.label;
+});
+const parent=parentOf(slug);
+const parentHref=home?withBase(zh?'/':'/en/'):href(parent);
+const root=items.find(x=>x.isDirectory&&x.data.slug==='notes');
+const single=index.recent.length===1?index.recent[0]:undefined;
+const current=item??(home?root:undefined);
+const rendered=current?await render(current.entry):null;
+const Content=rendered?.Content;
+const outline=(rendered?.headings??[]).filter(h=>h.depth===2);
+const feature=home&&single?(await render(single.entry)).headings.filter(h=>h.depth===2):[];
+const chapters=index.chapters(parent);
+const position=chapters.indexOf(item!);
+const prev=parent!=='notes'?chapters[position-1]:undefined;
+const next=parent!=='notes'?chapters[position+1]:undefined;
+const children=directChildren(items,slug);
+const directory=[...children.directories,...children.articles];
+const number=(i:number)=>String(i+1).padStart(2,'0');
+const count=(n:number)=>zh?n+' 篇':n+(n===1?' note':' notes');
+const topics=index.topics;
+const course=items.find(x=>x.data.slug===parent);
+const hasSeries=article&&!!course&&parent!=='notes'&&chapters.length>1;
+const sections=zh?'文内目录':'On this page';
+---
+<ContentLayout {lang} {title} {description} {languageHref} {canonicalPath} {alternates} {segments} {parentHref} searchable={article} {article} dates={item?.dates}>
+  <div slot="heading" class="nb-tabs" data-pagefind-ignore>
+    <a href={href('notes')} aria-current={home?'page':undefined}>{zh?'笔记首页':'Notebook'}</a>
+    <a href={href('notes/archive')} aria-current={archive?'page':undefined}>{zh?'全部归档':'Archive'}</a>
+  </div>
+  <div class="nb">
+    {home&&<>
+      <header class="nb-hero">
+        <div><i class="nb-caption">Peter Zhang’s Notebook</i><h1>{title}</h1><p>{description}</p></div>
+        <Flow/>
+      </header>
+      {Content&&<div class="prose"><Content/></div>}
+      {!!index.recent.length&&<div class="nb-shelf">
+        <section>
+          <h2>{zh?'专题':'Subjects'}{zh&&<i>Subjects</i>}</h2>
+          {topics.map(topic=><a class="nb-row" href={href(topic.data.slug)}>
+            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3v36h36M8 34 38 6M9 6Q14 29 39 34"/><path stroke-dasharray="2 3" d="M5 22h16v17"/><circle cx="21" cy="22" r="2.6" fill="currentColor"/></svg>
+            <div><b>{topic.data.title}</b><p>{topic.data.description}</p></div>
+            <small>{count(index.under(topic.data.slug).length)} ↗</small>
+          </a>)}
+          {!!children.articles.length&&<a class="nb-entry" href={href('notes/archive')}>{zh?'独立笔记':'Standalone notes'} · {count(children.articles.length)} ↗</a>}
+        </section>
+        <section>
+          <h2>{zh?'近期笔记':'Recent notes'}{zh&&<i>Recent</i>}</h2>
+          {index.recent.slice(0,4).map(note=><a class="nb-recent" href={href(note.data.slug)}>
+            <time datetime={noteDate(note)}>{noteDate(note).replaceAll('-','.')}</time>
+            <b>{note.data.title} ↗</b>
+          </a>)}
+        </section>
+      </div>}
+      {single&&feature.length>=3&&<section class="nb-feature">
+        <h2>{single.data.tags[1]??single.data.title}<i>{zh?'章节直达':'Sections'}</i></h2>
+        <div>{feature.map((h,i)=><a href={href(single.data.slug)+'#'+h.slug}><small>{number(i)}</small>{h.text}</a>)}</div>
+      </section>}
+    </>}
+    {archive&&<Archive {index} {lang}/>}
+    {!index.recent.length&&!item&&<p class="nb-empty">{zh?'还没有中文笔记。':'No English notes yet.'} <a href={withBase(contentPath(other,'notes'))}>{zh?'English notes':'阅读中文笔记'} ↗</a></p>}
+    {item?.isDirectory&&<div class="nb-grid">
+      <aside class="nb-rail"><h2>{zh?'专题':'Subjects'}</h2>
+        {topics.map(t=><a href={href(t.data.slug)} aria-current={t.data.slug===slug?'page':undefined}>{t.data.title}</a>)}
+      </aside>
+      <section class="nb-course">
+        <i class="nb-caption">Peter Zhang / Notes</i>
+        <h1>{title}</h1><p>{description}</p>
+        {Content&&<div class="prose"><Content/></div>}
+        <h2>{zh?'篇目':'Contents'} <small>{count(index.under(slug).length)}</small></h2>
+        {directory.map((child,i)=><a class="nb-entry" href={href(child.data.slug)}>
+          <small>{number(i)}</small><div><b>{child.data.title}</b><p>{child.data.description}</p></div>
+          {child.isDirectory?<small>↗</small>:<time datetime={noteDate(child)}>{noteDate(child).replaceAll('-','.')}</time>}
+        </a>)}
+      </section>
+    </div>}
+    {article&&item&&<div class:list={['nb-reader',hasSeries&&'nb-series']}>
+      <article>
+        <header>
+          <i class="nb-caption">{course?.data.title??'Peter Zhang / Notes'}</i>
+          <h1>{title}</h1><p>{description}</p>
+          <ArticleMeta dates={item.dates} {lang}/>
+        </header>
+        {outline.length>=3&&<details class="nb-inline" data-pagefind-ignore><summary>{sections}</summary>
+          {outline.map(h=><a href={'#'+h.slug}>{h.text}</a>)}
+        </details>}
+        <div class="prose">{Content&&<Content/>}</div>
+        <footer data-pagefind-ignore>
+          <a href={prev?href(prev.data.slug):parentHref}>← {prev?.data.title??course?.data.title??(zh?'笔记首页':'Notebook')}</a>
+          {next?<a href={href(next.data.slug)}>{next.data.title} →</a>:<a href="#main-content">{zh?'回到顶部':'Top'} ↑</a>}
+        </footer>
+      </article>
+      <aside class="nb-rail" data-pagefind-ignore>
+        {hasSeries?<><h2><a href={parentHref}>{course?.data.title}</a></h2>
+          {chapters.map((c,i)=><a href={href(c.data.slug)} aria-current={c.data.slug===slug?'page':undefined}><small>{number(i)}</small>{c.data.title}</a>)}</>:
+          outline.length>=3?<><h2>{sections}</h2>{outline.map((h,i)=><a href={'#'+h.slug}><small>{number(i)}</small>{h.text}</a>)}</>:
+          <a href={parentHref}>← {course?.data.title??(zh?'笔记首页':'Notebook')}</a>}
+      </aside>
+    </div>}
+  </div>
+</ContentLayout>
+<script>
+  const links=document.querySelectorAll<HTMLAnchorElement>('.nb-reader .nb-rail a[href^="#"]');
+  if(links.length){
+    const headings=Array.from(links,l=>document.getElementById(decodeURIComponent(l.hash.slice(1))));
+    let active=-1;
+    function track(){
+      let current=0;
+      headings.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<140)current=i});
+      if(current===active)return;
+      links[active]?.removeAttribute('aria-current');
+      links[current]?.setAttribute('aria-current','location');
+      active=current;
+    }
+    track();
+    window.addEventListener('scroll',track,{passive:true});
+  }
+</script>

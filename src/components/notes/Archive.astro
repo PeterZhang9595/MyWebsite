@@ -1,0 +1,46 @@
+---
+import type {Lang} from '../../lib/types';
+import { indexNotes, noteDate } from '../../lib/notebook';
+import { withBase,contentPath } from '../../lib/urls';
+interface Props {lang:Lang; index:ReturnType<typeof indexNotes>}
+const {lang,index}=Astro.props;
+const zh=lang==='zh';
+const years=[...new Set(index.recent.map(item=>noteDate(item).slice(0,4)))];
+---
+<div class="nb-archive">
+  <i class="nb-caption">Peter Zhang’s Notebook</i>
+  <h1>{zh?'笔记归档':'Archive'}</h1>
+  {index.topics.length>0 && <div class="nb-filters" hidden>
+    <button data-topic="" aria-pressed="true">{zh?'全部':'All'}</button>
+    {index.topics.filter(t=>index.under(t.data.slug).length).map(t=><button data-topic={t.data.slug+'/'} aria-pressed="false">{t.data.title}</button>)}
+  </div>}
+  {years.map(year=><section>
+    <h2>{year}</h2>
+    {index.recent.filter(item=>noteDate(item).startsWith(year)).map(item=>{
+      const {data}=item;
+      const date=noteDate(item);
+      return <a class="nb-entry" data-note={data.slug} href={withBase(contentPath(lang,data.slug))}>
+        <time datetime={date}>{date.slice(5).replace('-','.')}</time>
+        <div><b>{data.title}</b><p>{data.description}</p></div>
+      </a>
+    })}
+  </section>)}
+</div>
+<script>
+  const bar=document.querySelector<HTMLElement>('.nb-filters');
+  if(bar){
+    bar.hidden=false;
+    const buttons=bar.querySelectorAll('button');
+    const apply=()=>{
+      const filter=Array.from(buttons).find(b=>encodeURI(b.dataset.topic!)===location.hash.slice(1))?.dataset.topic??'';
+      buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.topic===filter)));
+      document.querySelectorAll('.nb-archive section').forEach(year=>{
+        year.querySelectorAll<HTMLElement>('[data-note]').forEach(row=>row.hidden=!row.dataset.note!.startsWith(filter));
+        (year as HTMLElement).hidden=!year.querySelector('[data-note]:not([hidden])');
+      });
+    };
+    buttons.forEach(button=>button.addEventListener('click',()=>location.hash=button.dataset.topic!));
+    window.addEventListener('hashchange',apply);
+    apply();
+  }
+</script>
