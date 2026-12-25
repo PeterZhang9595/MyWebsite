@@ -42,7 +42,7 @@ $$
 超宽独立公式（T6）——正文宽度只有 72ch，这条会超出，用来验证横向滚动：
 
 $$
-\hat{\nabla}_\theta J(\theta) \approx \frac{1}{N} \sum_{i=1}^{N} \sum_{t=0}^{T-1} \nabla_\theta \log \pi_\theta\left(a_{i,t} \mid s_{i,t}\right) \left( \sum_{t'=t}^{T-1} \gamma^{t'-t} r_{i,t'} - b(s_{i,t}) \right) + \lambda \lVert \theta \rVert_2^2
+\hat{\nabla}_\theta J(\theta) \approx \frac{1}{N} \sum_{i=1}^{N} \sum_{t=0}^{T-1} \nabla_\theta \log \pi_\theta\left(a_{i,t} \mid s_{i,t}\right) \left( \sum_{t'=t}^{T-1} \gamma^{t'-t} r_{i,t'} - b(s_{i,t}) \right) + \lambda \lVert \theta \rVert_2^2 + \beta \sum_{j=1}^{d} \left(\theta_j - \theta_j^{\mathrm{ref}}\right)^2 + \eta \sum_{j=1}^{d} \left|\theta_j\right|
 $$
 
 ## 图片与列表
