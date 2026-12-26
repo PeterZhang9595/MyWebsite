@@ -8,7 +8,8 @@ import type { ProjectEntry } from '../../lib/project-entries';
 import type { ContentItem } from '../../lib/content-repository';
 import type { Lang } from '../../lib/types';
 
-const { lang, item, children, entries = [] } = Astro.props as {
+const { lang, item, children, entries = [], compact = false } = Astro.props as {
+  compact?: boolean;
   lang: Lang;
   item?: ContentItem;
   children: ContentItem[];
@@ -28,7 +29,7 @@ const grouped = groupByCategory(cards, (child) => child.data.category!);
   <section class="project-group">
     <h2 class="project-group__title">{projectCategoryLabel(lang, group.category)}</h2>
     <div class="project-grid">
-      {group.items.map((child) => <ProjectCard {lang} item={child} />)}
+      {group.items.map((child) => <ProjectCard {lang} {compact} item={child} />)}
     </div>
   </section>
 ))}

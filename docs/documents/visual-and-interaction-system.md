@@ -2,9 +2,7 @@
 
 ## 文档状态
 
-- 当前版本：网站基础版本
-- 验收日期：2026-09-04
-- 最近变更：2026-09-12 移除音乐播放器（见第 13 节）
+- 最近验收日期为 2026-12-26，涉及项目展台、兴趣明信片和笔记提示块。
 - 样式入口：`src/styles/`
 - 相关设计：[网站基础版本设计](../design/2026-09-03-website-setup.md)
 - 架构说明：[网站架构与维护接口](website-architecture.md)
@@ -207,12 +205,18 @@ interface Props {
 - Shiki 双主题结构保留，但两套站内主题下代码块都渲染 VS Code 式深色底（`dark-plus`，无边框，2026-09-12 起）；
 - 代码块左上角显示语言标签、右上角有复制按钮（悬停或键盘聚焦时出现）；超长行横向滚动不折行；
 - 行内代码使用独立暖红色；
-- GitHub 风格提示块使用克制表面和类型标签；
+- GitHub 风格提示块使用下方的彩边书签样式。
 - 表格在窄屏内部滚动；
 - KaTeX 块公式允许横向滚动；
 - 日期和 Project 元数据使用系统无衬线字体。
 
 内容页面的 `description` 位于主标题下方。普通 Markdown 图片最大宽度为容器宽度并保持纵横比。
+
+### 彩边书签
+
+`src/styles/callouts.css` 定义白色纸面、右上短书签、向右 3px 向下 4px 的同色纸边和柔影。深色模式保留白纸和深字。标签按页面语言显示，铅笔、星形、灯泡和警示图形辅助区分类型。相邻块留出约 19px。超宽公式在提示块内独立滚动，手机阅读列中的单行长公式也有宽度限制。
+
+[桌面效果](assets/2026-12-26-note-callouts/bookmarks-1440.png) · [窄屏深色效果](assets/2026-12-26-note-callouts/bookmarks-320.png) · [维护记录](../records/2026-12-26-note-callouts.md)
 
 ## 15. 可访问性与动效规则
 
@@ -226,3 +230,13 @@ interface Props {
 - 颜色不能作为唯一状态表达。
 
 任何视觉修改都应至少检查一个桌面和一个移动端视口；涉及交互时同时使用键盘验证。
+
+## 16. 项目与兴趣入口
+
+项目展台的 A、B 按钮切换二进制输入，只有两者都为 1 时输出 Y 为 0。无脚本时保留初始示例及可展开的实验链接。下方分类采用双栏，790px 及以下改为单栏。调整布局用 `src/styles/showcase.css`，无封面线稿在 `ProjectSketch.astro`。
+
+[项目桌面图](assets/2026-12-26-projects-interests/projects1440.png) · [项目手机图](assets/2026-12-26-projects-interests/projects390.png)
+
+兴趣入口以纸船邮戳和六幅本地插画组成。明信片桌面三列，960px 及以下两列。点插画或按 Enter、空格翻面，Esc 恢复正面。分类名称与计数是独立链接，无脚本仍可访问。减弱动效时关闭翻转过渡。入口样式在 `src/styles/postcards.css`，分类墙样式在 `src/styles/interests.css`。
+
+[兴趣桌面图](assets/2026-12-26-projects-interests/interests1440.png) · [兴趣手机图](assets/2026-12-26-projects-interests/interests390.png) · [维护记录](../records/2026-12-26-projects-interests.md)

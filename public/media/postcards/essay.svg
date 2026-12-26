@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 152" width="300" height="152">
+  <defs>
+    <linearGradient id="pz-lamp" x2=".1" y2="1"><stop stop-color="#ffcf85" stop-opacity=".98"/><stop offset="1" stop-color="#ffe4a7" stop-opacity=".35"/></linearGradient>
+    <pattern id="pz-dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle fill="#170e2d" r=".58" cx="1" cy="1" opacity=".21"/></pattern>
+    <pattern id="pz-panes" width="6" height="9" patternUnits="userSpaceOnUse"><path d="M1 2h2v4H1z" fill="#fed997" opacity=".8"/></pattern>
+  </defs>
+  <rect width="300" height="152" fill="#282450"/>
+  <path fill="#59589b" d="M0 0H176V114H0Z"/>
+  <path d="M93 12a17 17 0 1 0 17 25A17 17 0 0 1 93 12" fill="#ffe5aa"/>
+  <path stroke="#f4ce9e" stroke-width="2.1" stroke-dasharray="1.5 31" d="M5 16H160M17 27H167M1 52H177M9 64H177"/>
+  <path fill="#363267" d="M0 67H23V49H49V79H76V67H98V57H108V79H141V50H163V79H176V114H0Z"/>
+  <path fill="url(#pz-panes)" d="M4 74H17V104H4ZM28 55H39V81H28ZM78 73H94V93H78ZM145 59H158V103H145Z"/>
+  <path stroke="#211e43" stroke-width="6" d="M0 50H176M54 0V107M129 0V107M173 0V107M0 105H177"/>
+  <path d="M0 119L300 99V152H0Z" fill="#b66770"/>
+  <path d="M246 112L266 50L226 24" stroke="#ed9876" stroke-width="5" fill="none"/>
+  <circle cx="266" cy="50" r="6" fill="#ffcf92"/>
+  <path d="M229 110Q249 102 263 109L265 115H226Z" fill="#47284a"/>
+  <path d="M190 36L222 55L204 147L78 136Z" fill="url(#pz-lamp)"/>
+  <g transform="rotate(30 209 47)"><path d="M185 50L194 31Q211 20 223 31L233 50Z" fill="#eb8663"/><ellipse cx="209" cy="50" rx="24" ry="5" fill="#ffdeb0"/></g>
+  <path fill="#383056" d="M4 97L78 95V117H4Z"/><path fill="#fbcc99" d="M11 102H78V106H11ZM7 110H75V114H7Z"/>
+  <path d="M80 139L105 112L151 118L197 111L217 137L150 148Z" fill="#44335b"/>
+  <path d="M80 135L105 110Q138 107 151 116Q167 106 197 108L217 133Q178 131 150 144Q127 133 80 135" fill="#ffe2ab"/><path d="M151 116L150 144M100 120L135 122M97 125L135 128M166 121L193 116" stroke="#b77262" fill="none" stroke-width="1.3"/>
+  <rect width="300" height="152" fill="url(#pz-dots)"/>
+</svg>

@@ -1,19 +1,15 @@
 ---
-/**
- * Interests 一级主页：满宽布局。
- * 上半为两张可点击大图（点击放大 → 翻面），下半为「左固定卡 + 右横滑轨道」。
- */
+import { Image } from 'astro:assets';
+import { RotateCcw } from '@lucide/astro';
 import ContentLayout from '../../layouts/ContentLayout.astro';
-import FlipCard from '../content/FlipCard.astro';
-import CardRail from '../content/CardRail.astro';
+import BoatPostmark from '../icons/BoatPostmark.astro';
 import { directChildren, loadPublicContent } from '../../lib/content-repository';
 import { contentSegments } from '../../lib/content-navigation';
 import { sectionPath, ui } from '../../i18n';
-import { withBase } from '../../lib/urls';
+import { contentPath, withBase } from '../../lib/urls';
 import { buildAlternates } from '../../lib/seo';
-import { FRAME_PALETTE } from '../../lib/interests-frames';
 import type { Lang } from '../../lib/types';
-import '../../styles/interests.css';
+import '../../styles/postcards.css';
 
 const { lang } = Astro.props as { lang: Lang };
 const items = await loadPublicContent('interests', lang);
@@ -23,71 +19,72 @@ const categories = children.directories;
 const title = root?.data.title ?? ui(lang, 'interests');
 const description = root?.data.description ?? ui(lang, 'empty');
 const other = lang === 'zh' ? 'en' : 'zh';
-const heroImages = (root?.data as any)?.heroImages ?? [];
-const railLabel = lang === 'zh' ? '乱七八糟的各种东西' : 'All sorts of things';
-const railHint = lang === 'zh' ? '左右拖动或滚动查看' : 'Drag or scroll sideways';
-// 左引导卡保留引导文案并作为卡组首张；分区不再设可视标题（避免与卡片文案重复），
-// 改为给 section 挂 aria-label，保证地标仍可被读屏识别。
-const leadText = lang === 'zh' ? '乱七八糟的东西' : 'All sorts of stuff';
-const scriptLabels = JSON.stringify({
-  dialog: lang === 'zh' ? '放大查看' : 'Enlarged view',
-  close: lang === 'zh' ? '关闭' : 'Close',
-  zoomHint: lang === 'zh' ? '再点一次翻开 · Esc 关闭' : 'Click again to flip · Esc to close',
-  closeHint: lang === 'zh' ? '再点一次关闭 · Esc 关闭' : 'Click again to close · Esc to close',
+
+const zh = lang === 'zh';
+const drawings = ['sports', 'essay', 'music', 'film', 'reading', 'medicine-life'];
+const picks: Record<string, string> = {
+  music: zh ? '老唱片' : 'Old vinyl',
+  film: zh ? '片尾字幕' : 'End credits',
+  'medicine-life': zh ? '家庭小药箱' : 'Home medicine kit',
+};
+const tilts = [-1.7, 1, -1, 1.3, -1.3, 1.7];
+const richText = /[<`$#*\[\n]/;
+const postcards = categories.map(({data}) => {
+  const key = data.slug.slice('interests/'.length);
+  const cards = data.cards ?? [];
+  const story = cards.find(card => card.title === picks[key]) ?? cards[0];
+  const photo = data.cover ?? story?.image;
+  const art = drawings.includes(key) ? key : 'reading';
+  const count = cards.length;
+  // 入口只展示短摘录，含 Markdown 的长文留给分类页的完整阅读浮层。
+  const excerpt = story && story.body.length <= 180 && !richText.test(story.body)
+    ? story.body : data.description;
+  return {data, story, photo, art, count, excerpt};
 });
 ---
-
 <ContentLayout {lang} {title} {description} languageHref={sectionPath(other,'interests')} canonicalPath={sectionPath(lang,'interests')} alternates={buildAlternates(sectionPath('zh','interests'),sectionPath('en','interests'))} segments={contentSegments(lang,'interests','interests',title)} parentHref={withBase(lang==='zh'?'/':'/en/')} wide>
-  <div class="interests-home" data-interests-root data-labels={scriptLabels}>
-    {heroImages.length > 0 && (
-      <div class="interests-hero-pair" data-hero-pair>
-        {heroImages.map((hero: any, index: number) => (
-          <FlipCard
-            image={hero.image}
-            title={hero.title}
-            body={hero.body}
-            alt={hero.alt}
-            frame={FRAME_PALETTE[index % FRAME_PALETTE.length]}
-            variant="hero"
-          />
-        ))}
-      </div>
-    )}
-
-    <section class="interests-rail" aria-label={railLabel}>
-      <p class="interests-rail__hint">{railHint}</p>
-      <CardRail label={railLabel}>
-        <div class="interests-rail__lead" aria-hidden="true">
-          <span class="interests-rail__lead-text">{leadText}</span>
-        </div>
-        {categories.map((category, index) => {
-          const slug = category.data.slug.slice('interests/'.length);
-          const count = (category.data as any)?.cards?.length ?? 0;
-          const frame = FRAME_PALETTE[index % FRAME_PALETTE.length];
-          return (
-            <a
-              class="rail-card"
-              href={withBase(`${sectionPath(lang, 'interests')}${slug}/`)}
-              style={`--frame: ${frame}; --i: ${index};`}
-            >
-              {/* 色块标识：只保留分类配色，不承载文字（标题与计数在下方 body 内） */}
-              <span class="rail-card__frame" aria-hidden="true"></span>
-              <span class="rail-card__body">
-                <span class="rail-card__title">{category.data.title}</span>
-                <span class="rail-card__meta">
-                  {count > 0
-                    ? lang === 'zh'
-                      ? `${count} 张卡`
-                      : `${count} ${count === 1 ? 'card' : 'cards'}`
-                    : ''}
-                </span>
-              </span>
-            </a>
-          );
-        })}
-      </CardRail>
-    </section>
+  <header slot="heading" class="post-heading">
+    <h1>{title}</h1>
+    <span>{zh ? '乱七八糟的东西' : 'All sorts of stuff'}</span>
+    <BoatPostmark />
+  </header>
+  <div class="postcards">
+    {postcards.map(({data, story, photo, art, count, excerpt}, index) => (
+      <article class="postcard" style={`--tilt:${tilts[index % tilts.length]}deg`}>
+        <button class="postcard-flip" type="button" aria-pressed="false" disabled
+          aria-label={zh ? `翻面阅读：${story?.title ?? data.title}` : `Flip postcard: ${story?.title ?? data.title}`}>
+          <span class="postcard-front">
+            {photo
+              ? <Image src={photo} alt="" width={720} />
+              : <img src={withBase(`/media/postcards/${art}.svg`)} alt="" width="300" height="152" />}
+          </span>
+          <span class="postcard-back" aria-hidden="true"><span>{excerpt}</span></span>
+          <RotateCcw size={17} aria-hidden="true" />
+        </button>
+        <a href={withBase(contentPath(lang, data.slug))}>
+          <strong>{data.title}</strong>
+          <small>{zh ? `${count} 张` : `${count} ${count === 1 ? 'card' : 'cards'}`}</small>
+          {story && <span>{story.title}</span>}
+        </a>
+      </article>
+    ))}
   </div>
+  {!categories.length && <p>{ui(lang, 'empty')}</p>}
 </ContentLayout>
 
-<script is:inline src={withBase('/scripts/interests.js')}></script>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.postcard-flip')) {
+    const back = button.querySelector<HTMLElement>('.postcard-back')!;
+    function flip(show: boolean) {
+      button.setAttribute('aria-pressed', String(show));
+      back.setAttribute('aria-hidden', String(!show));
+      button.setAttribute('aria-label', show ? label + ' — ' + back.textContent : label);
+    }
+    const label = button.getAttribute('aria-label')!;
+    button.disabled = false;
+    button.addEventListener('click', () => flip(button.getAttribute('aria-pressed') !== 'true'));
+    button.addEventListener('keydown', event => {
+      if (event.key === 'Escape') flip(false);
+    });
+  }
+</script>

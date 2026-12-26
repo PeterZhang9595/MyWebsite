@@ -2,8 +2,7 @@
 
 ## 文档状态
 
-- 当前版本：网站基础版本 + 2026-09-12 修订（卡片副标题、背面富文本、代码块深色化、图片 base、新增 §16 删除与下线内容）
-- 验收日期：2026-09-04
+- 最近验收日期为 2026-12-26，涉及项目展台、兴趣明信片和笔记提示块。
 - 内容根目录：`src/content/`
 - 本地数据目录：`src/data/`
 - 架构说明：[网站架构与维护接口](website-architecture.md)
@@ -179,7 +178,7 @@ order: 1
 
 ## 7. Project
 
-Project 使用 catch-all 路由 `src/pages/projects/[...slug].astro`，**支持任意层级嵌套**。栏目首页按种类分区展示卡片墙，每个项目既可以是单页，也可以是带子页的目录。
+Project 使用 catch-all 路由 `src/pages/projects/[...slug].astro`，**支持任意层级嵌套**。栏目首页展示交互展台和分类索引，每个项目既可以是单页，也可以是带子页的目录。
 
 ### 7.1 字段
 
@@ -221,19 +220,21 @@ order: 1
 | `research` | 科研项目 | Research |
 | `large-project` | 大型项目 | Large projects |
 
-分区的自上而下顺序、schema 校验、组件渲染都从 `src/lib/project-categories.ts` 的 `projectCategories` 数组取值。**新增一种分类只需要在这个数组里插入一项并补上中英标签**，其余地方会自动跟随。空分组不会渲染标题。
+`src/lib/project-categories.ts` 定义分区顺序、标识和双语标签。增加分类时还需在 `src/components/icons/ProjectSketch.astro` 补充对应线稿。空分组不显示。
 
 `technologies`、`repositoryUrl`、`demoUrl`、`cover`、`subtitle` 和 `order` 可以省略。不要填写不存在的仓库或演示地址。
 
-`subtitle` 是目录卡片底部的副标题（2026-09-12 新增，可选）。省略或为空时回退为 `description`；填写长文本时卡片上固定截断为两行，不会被无限撑高。
+项目首页仅展示显式填写的 `subtitle`。子目录里的卡片在未填写副标题时使用 `description`，最多显示两行。
 
-`cover` 是相对当前 `.md` 文件的路径，走 Astro 图片优化。从 `src/content/projects/zh/` 下引用 `src/assets/projects/` 里的图片要写 `../../../../assets/projects/xxx.jpg`（四级向上）。有封面时卡片显示图片，没有封面时卡片自动降级为无图样式。
+`cover` 是相对当前 `.md` 文件的路径，走 Astro 图片优化。从 `src/content/projects/zh/` 下引用 `src/assets/projects/` 里的图片要写 `../../../../assets/projects/xxx.jpg`（四级向上）。有封面时卡片显示图片，无封面时首页使用分类线稿，子目录使用居中的纯文字卡片。
 
 ### 7.2 栏目首页
 
 栏目首页需要 `src/content/projects/{zh,en}/_index.md`，`slug` 必须恰好是 `projects`。它本身也要带 `category` 和 `status`（因为共用 Project schema），这两个值只用于通过校验，不会显示在页面上。
 
-首页会把所有已发布的一级项目按 `category` 分组，每组内按 `order` → 标题 → slug 排序。卡片点击后进入对应项目页。
+首页会把所有已发布的一级项目按 `category` 分组，每组内按 `order` → 标题 → slug 排序。点击条目进入对应项目页。
+
+首页的实验清单由 `ProjectShowcase.astro` 生成。它从中文专题 `notes/topic-18901d9103` 的直属公开文章中筛选带 `Nand2Tetris` 标签的实验，英文页也链接这些中文原文。根文件的标题和描述参与页面元数据，正文不在展台下重复展示。
 
 ### 7.3 单页项目与目录项目
 
@@ -287,39 +288,19 @@ src/content/projects/zh/
 - **技术栈图标**：`technologies` 数组里写出的技术名，如果命中 `src/data/tech-icons.ts` 的收录表（Simple Icons），会内联渲染对应品牌 SVG 图标（构建期内联、零运行时请求）。未收录的技术回退为纯文本，不会伪造品牌图标。当前已收录：Python、Go、TypeScript、Astro、PyTorch。新增技术请同时把 SVG path 补进 `src/data/tech-icons.ts` 并注明许可来源。
 - **散点背景氛围层**：仅项目栏目首页（`/projects/`、`/en/projects/`）渲染，其他栏目不渲染。
   - **全视口固定背景**：`position: fixed; inset: 0`，铺满整个浏览器视口（含左右留白与页脚区），滚动时静止不动。
-  - **数量 1500**、直径 2–4.5px、不透明度 0.12–0.26；固定种子伪随机（LCG），构建期静态渲染，零运行时 JS / Canvas。
+  - **数量 1200**、直径 2–4.5px、不透明度 0.12–0.26；固定种子伪随机（LCG），构建期静态渲染，零运行时 JS / Canvas。
+  - `showcase.css` 将背景层整体不透明度设为 0.52。790px 及以下每四个点只展示一个。
   - 缓慢浮动动画只动画 `transform`（GPU 合成）；`prefers-reduced-motion: reduce` 时完全关闭。
   - 采样逻辑抽在 `src/lib/atmosphere-dots.ts`（可单测）；调整参数见该文件与设计文档。
-- **卡片通透度**：卡片底色 `color-mix(in srgb, var(--bg) 25%, transparent)`、底栏 `35%`，底层散点可透过卡片显示（卡片内点强度约为卡片外的 91%）。底栏与图片之间保留 1px 分界线（`border-top: var(--divider)`）；无封面图的 bare 卡片不显示该分界线。
-- **卡片尺寸与比例**（2026-09-12 调整）：目录网格每行 **3 张**（`minmax(300px, 1fr)`，约 1024px 以下容器自动降为 2 列、560px 以下单列）；卡片宽高比固定 **5:4**（标题与副标题所在的底部信息条覆盖在封面下方，封面可见高度随之增加）。无封面的 bare 卡共用同一比例。
-- **卡片 hover**：悬停时整卡 `filter: saturate(.35) brightness(.985)`、标题文字变 `var(--muted)`、轻微下沉 1px；不变紫边框（这与一轮设计 §6.2 的旧决策相反，是迭代修正）。
+- 首页分类索引在宽屏分两列，窄屏单列。子目录使用 5:4 卡片，网格列宽下限为 300px，560px 及以下单列。
 
 ## 8. Interests
 
-首版每种语言只有一个长页面。建议使用 `src/content/interests/zh/_index.md`：
+每种语言的根文件为 `src/content/interests/{zh,en}/_index.md`。首页从已公开的一级分类目录生成明信片。要更换运动分类内容，编辑 `src/content/interests/zh/sports/_index.md` 的 `cards` 列表。每项填写 `title` 和 `body`，可另配 `image`、`subtitle` 和六位十六进制颜色 `frame`。分类页使用完整列表，首页显示数量和一段摘录。
 
-```markdown
----
-title: 兴趣
-description: 工作之外值得长期保留的兴趣记录。
-lang: zh
-slug: interests
-translationKey: interests-root
-draft: true
-tags: []
-order: 1
----
-
-## 音乐
-
-在这里写内容。
-
-## 游戏
-
-在这里写内容。
-```
-
-以后需要 Interests 子页时，应先扩展路由和目录页实现，再添加子内容，避免创建暂时无法访问的文件。
+- 入口图片依次取分类 `cover`、选中卡片的 `image`、`public/media/postcards/` 下的分类插画。新增分类可在 `InterestsHome.astro` 的 `drawings` 中注册同名 SVG，未注册时使用阅读插画。
+- 音乐、影视、生活中的医学优先选取 `picks` 中配置的《老唱片》《片尾字幕》《家庭小药箱》及对应英文标题。其余情况取首张卡。没有卡片、正文超过 180 个字符或包含组件识别的富文本标记时，首页改用分类描述。
+- 旧字段 `heroImages` 仍会校验，最多两项。首页已改用明信片，修改旧字段不会改变封面。
 
 ### 8.1 卡片背面的富文本（2026-09-12 起）
 
@@ -358,7 +339,7 @@ const answer = 42;
 
 构建阶段由 Shiki 高亮。代码块在**浅色与深色两套站内主题下都渲染 VS Code 式深色底**（`dark-plus` 主题，2026-09-12 起生效），左上角显示语言标签，右上角的复制按钮悬停代码块（或键盘聚焦）时才出现；超长单行横向滚动、不折行。行内代码使用单个反引号。
 
-GitHub 风格提示块支持 `NOTE`、`TIP`、`IMPORTANT`、`WARNING`：
+GitHub 风格提示块使用[彩边书签](visual-and-interaction-system.md#彩边书签)。`NOTE` 是金黄色笔记，`IMPORTANT` 是珊瑚红重点，`TIP` 是青绿色技巧，`WARNING` 是橙色注意。旧文保留原标记即可。块内每行加引用符号，两个独立提示块之间保留一个不带引用符号的空行。普通引用和未知类型保持原样。
 
 ```markdown
 > [!NOTE]

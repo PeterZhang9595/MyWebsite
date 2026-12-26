@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 152" width="300" height="152">
+  <defs>
+    <pattern id="pz-dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle fill="#170e2d" r=".58" cx="1" cy="1" opacity=".21"/></pattern>
+  </defs>
+  <rect width="300" height="152" fill="#85b2c8"/>
+  <path d="M0 11H300V107H0Z" fill="#42739b"/><path d="M0 116H300V152H0Z" fill="#26516a"/>
+  <g transform="rotate(-9 145 65)">
+  <path d="M41 19L151 36L259 17L270 137L146 151L32 137Z" fill="#233e5a"/>
+  <path d="M145 34Q120 11 48 14L42 126Q108 123 146 144Q185 124 261 129L253 15Q178 12 145 34Z" fill="#ffeaca"/>
+  <path d="M145 34L146 144Q169 118 253 116L244 4Q179 7 145 34" fill="#fff4d6"/>
+  <path d="M145 34L146 144Q132 118 53 116L58 4Q121 9 145 34" fill="#f4d7a9"/>
+  <g stroke="#42749a" stroke-width="2" fill="none" opacity=".7"><path d="M73 28Q105 27 129 41M71 36Q113 37 129 49M71 44Q104 43 126 56M68 76Q112 76 130 89M68 85Q102 83 124 95M68 94Q102 92 116 101M163 80Q184 69 224 69M163 89Q183 79 227 77M163 98Q191 85 227 86M163 106Q185 95 216 95"/></g>
+  <path d="M166 40Q189 25 224 23L225 59Q194 58 166 69Z" fill="#689baf"/>
+  <path d="M166 61L185 42L197 50L210 35L225 44V59Q194 58 166 69Z" fill="#2a5170"/>
+  <path d="M132 24L144 31L141 89L135 79L129 87Z" fill="#cd533a"/>
+  </g>
+  <rect width="300" height="152" fill="url(#pz-dots)"/>
+</svg>

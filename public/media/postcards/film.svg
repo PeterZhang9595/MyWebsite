@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 152" width="300" height="152">
+  <defs>
+    <pattern id="pz-dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle fill="#170e2d" r=".58" cx="1" cy="1" opacity=".21"/></pattern>
+    <pattern id="pz-seats" width="47" height="48" patternUnits="userSpaceOnUse"><rect x="2" y="1" width="43" height="45" rx="13" fill="#52263c" stroke="#c55138" stroke-width="3"/></pattern>
+  </defs>
+  <rect width="300" height="152" fill="#582442"/>
+  <path d="M0 0H300V102H0Z" fill="#992d3a"/>
+  <path d="M5 0V102M19 0V102M38 0V102M262 0V102M281 0V102M295 0V102" stroke="#cf5138" stroke-width="6"/>
+  <rect x="50" y="10" width="200" height="98" fill="#291e33"/>
+  <rect x="56" y="16" width="188" height="86" fill="#ffdb8e"/>
+  <circle cx="170" cy="50" r="24" fill="#f68647"/>
+  <path d="M56 67L99 42L148 78L214 48L244 68V102H56" fill="#de693c"/>
+  <path d="M56 59Q85 61 106 77T170 78Q195 67 244 74V102H56" fill="#7d3041"/>
+  <path d="M88 65L107 83L138 83L159 65L128 69L114 54L102 69Z" fill="#ffe6ae"/>
+  <path d="M88 65L128 69L114 80L159 65M114 54V68" fill="none" stroke="#ac5737" stroke-width="1.6"/>
+  <path d="M0 17L244 18V91L0 29Z" fill="#fff3cd" opacity=".14"/>
+  <rect y="96" width="300" height="56" fill="url(#pz-seats)"/>
+  <g transform="translate(22 25)"><rect x="-25" y="96" width="315" height="42" fill="url(#pz-seats)"/></g>
+  <rect width="300" height="152" fill="url(#pz-dots)"/>
+</svg>

@@ -26,9 +26,7 @@ const title = item.data.title;
 const description = item.data.description;
 const other = lang === 'zh' ? 'en' : 'zh';
 const segments = contentSegments(lang, 'interests', item.data.slug, title);
-const cards = ((item.data as any)?.cards ?? []) as Array<{
-  image?: any; title: string; subtitle?: string; body: string; alt?: string; frame?: string;
-}>;
+const cards = item.data.cards ?? [];
 const count = cards.length;
 const countLabel = lang === 'zh'
   ? `${count} 张图片`

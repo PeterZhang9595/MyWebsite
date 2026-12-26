@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 152" width="300" height="152">
+  <defs>
+    <pattern id="pz-dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle fill="#170e2d" r=".58" cx="1" cy="1" opacity=".21"/></pattern>
+  </defs>
+  <rect width="300" height="152" fill="#f0b39e"/>
+  <path fill="#dd736b" d="M0 13H300V20H0ZM0 127H300V149H0Z"/>
+  <g transform="rotate(7 149 78)">
+  <path d="M113 32V17Q113 12 119 12H167Q173 12 173 18V36" fill="none" stroke="#762d3f" stroke-width="8"/>
+  <rect x="58" y="32" width="183" height="111" fill="#943449" rx="10"/>
+  <rect x="51" y="28" width="183" height="106" fill="#d94148" rx="10"/>
+  <path fill="#ffe5cb" d="M130 44H154V67H177V92H154V116H130V92H107V67H130Z"/>
+  <path d="M70 35V128M214 35V128" stroke="#f68b70" stroke-width="2" stroke-dasharray="3 3"/>
+  </g>
+  <g transform="rotate(-38 235 111)"><rect x="181" y="96" width="113" height="33" rx="16" fill="#ffe4ae"/><rect x="215" y="99" width="44" height="27" rx="3" fill="#d88b64"/>
+  <path d="M192 106H212M192 113H212M192 120H212M264 106H287M264 113H287M264 120H287" stroke-dasharray="2 5" stroke="#be7357" stroke-width="3"/>
+  </g>
+  <rect width="300" height="152" fill="url(#pz-dots)"/>
+</svg>

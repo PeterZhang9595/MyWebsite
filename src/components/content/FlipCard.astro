@@ -11,9 +11,7 @@
  * 同一个 `body` 因此被输出两次：`data-body`（纯文本，回退用）与
  * `<template data-body-rich>`（富文本，首选）。
  *
- * 两种用途：
- * - `variant="hero"`：主页双图，16:9 大图。
- * - 默认（子页图片墙）：由 justified 算法给出本张图的渲染宽高，
+ * 子页图片墙由 justified 算法给出本张图的渲染宽高，
  *   通过内联 `width` / `height` 固定，从而**保持图片原始宽高比**。
  *
  * 无障碍：卡片本身是 button，可键盘聚焦；Enter/Space 触发，Esc 还原。
@@ -31,7 +29,6 @@ interface Props {
   frame: string;
   /** 图片替代文本；省略时回退为标题。仅在有图时有意义。 */
   alt?: string;
-  variant?: 'card' | 'hero';
   /** justified 算出的宽高比（宽 / 高）。省略时由 CSS 决定。 */
   ratio?: number;
   /** justified 算出的渲染宽度（px）。高度由 ratio 推导。 */
@@ -39,12 +36,11 @@ interface Props {
 }
 
 const {
-  image, title, subtitle, body, frame, alt, variant = 'card',
+  image, title, subtitle, body, frame, alt,
   ratio, width,
 } = Astro.props;
-const isHero = variant === 'hero';
 const imageAlt = alt ?? title;
-const isSized = !isHero && typeof width === 'number' && typeof ratio === 'number';
+const isSized = typeof width === 'number' && typeof ratio === 'number';
 const style = [
   `--frame: ${frame};`,
   // 宽度由算法给出；高度交给 .flip-card__front 的 aspect-ratio 推导，
@@ -60,7 +56,7 @@ const bodyHtml = await renderCardBody(body);
 
 <button
   type="button"
-  class:list={['flip-card', isHero && 'flip-card--hero', isSized && 'flip-card--sized']}
+  class:list={['flip-card', isSized && 'flip-card--sized']}
   style={style}
   data-title={title}
   data-body={body}
@@ -77,12 +73,10 @@ const bodyHtml = await renderCardBody(body);
       </span>
     )}
   </span>
-  {!isHero && (
-    <span class="flip-card__caption">
-      <span class="flip-card__title">{title}</span>
-      {subtitle && <span class="flip-card__subtitle">{subtitle}</span>}
-    </span>
-  )}
+  <span class="flip-card__caption">
+    <span class="flip-card__title">{title}</span>
+    {subtitle && <span class="flip-card__subtitle">{subtitle}</span>}
+  </span>
   {/* 背面富文本载体：<template> 属 phrasing content，可以放在 button 内部；
       其内容惰性、不参与布局，因此既不会被 Pagefind 索引，也不会影响图文卡片的排版。
       data-body 属性保留不动，作为纯文本回退数据源。 */}

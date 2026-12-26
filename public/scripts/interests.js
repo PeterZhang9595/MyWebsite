@@ -1,7 +1,6 @@
 /**
  * Interests 交互：
- * 1) 三段式放大/翻面浮层（主页双图与子页卡牌共用）
- * 2) 横滑轨道：指针拖拽 + 垂直滚轮转横向
+ * 分类页三段式放大和翻面浮层。
  *
  * 零依赖原生 JS。浮层只在需要时构建一次，之后复用。
  */
@@ -196,72 +195,4 @@
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && overlayState !== 'closed') close();
   });
-
-  function initRails() {
-    document.querySelectorAll('[data-card-rail]').forEach(function (rail) {
-      var track = rail.querySelector('.card-rail__track');
-      if (!track) return;
-
-      var dragging = false;
-      var startX = 0;
-      var startScroll = 0;
-      var pointerId = null;
-
-      track.addEventListener('pointerdown', function (event) {
-        if (event.pointerType === 'touch') return;
-        // 仅响应主键（左键）；右键/中键不参与拖拽
-        if (event.button !== 0) return;
-        // 从链接（卡片）上按下时不启动拖拽，交由浏览器原生点击处理，
-        // 否则 setPointerCapture 会吞掉卡片自身的 click 事件。
-        if (event.target.closest('a')) return;
-        dragging = true;
-        startX = event.clientX;
-        startScroll = track.scrollLeft;
-        pointerId = event.pointerId;
-        rail.setAttribute('data-dragging', '');
-        track.setPointerCapture(event.pointerId);
-      });
-
-      track.addEventListener('pointermove', function (event) {
-        if (!dragging || event.pointerId !== pointerId) return;
-        var delta = event.clientX - startX;
-        track.scrollLeft = startScroll - delta;
-      });
-
-      function endDrag(event) {
-        if (!dragging) return;
-        if (pointerId !== null && event.pointerId !== pointerId) return;
-        dragging = false;
-        rail.removeAttribute('data-dragging');
-        if (track.hasPointerCapture && track.hasPointerCapture(event.pointerId)) {
-          track.releasePointerCapture(event.pointerId);
-        }
-        pointerId = null;
-      }
-
-      track.addEventListener('pointerup', endDrag);
-      track.addEventListener('pointercancel', endDrag);
-      track.addEventListener('lostpointercapture', function () {
-        dragging = false;
-        rail.removeAttribute('data-dragging');
-        pointerId = null;
-      });
-
-      track.addEventListener('wheel', function (event) {
-        if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-        var max = track.scrollWidth - track.clientWidth;
-        if (max <= 0) return;
-        var next = track.scrollLeft + event.deltaY;
-        if (next <= 0 || next >= max) return;
-        event.preventDefault();
-        track.scrollLeft = next;
-      }, { passive: false });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initRails);
-  } else {
-    initRails();
-  }
 })();

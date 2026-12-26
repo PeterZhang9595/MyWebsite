@@ -11,7 +11,8 @@ describe('remark callouts', () => {
   it('converts supported GitHub alert markers', () => {
     const node = transform('[!NOTE]');
     expect(node.data.hProperties['data-callout']).toBe('note');
-    expect(node.children[0].children[0].value).toBe('Body');
+    expect(node.children[0].data.hProperties.className).toBe('callout-title');
+    expect(node.children[1].children[0].value).toBe('Body');
   });
 
   it('leaves unsupported blockquotes unchanged', () => {

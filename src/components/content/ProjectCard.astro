@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
+import ProjectSketch from '../icons/ProjectSketch.astro';
 import { contentPath, withBase } from '../../lib/urls';
 import type { ContentItem } from '../../lib/content-repository';
 import type { Lang } from '../../lib/types';
 
-const { lang, item } = Astro.props as { lang: Lang; item: ContentItem };
+const { lang, item, compact } = Astro.props as { lang: Lang; item: ContentItem; compact?: boolean };
 const href = withBase(contentPath(lang, item.data.slug));
 const cover = item.data.cover;
 // 副标题未填写时回退到 description。回退只此一行，不额外抽模块。
@@ -12,8 +13,9 @@ const subtitle = item.data.subtitle ?? item.data.description;
 ---
 <a class:list={['project-card', !cover && 'project-card--bare']} href={href}>
   {cover && <Image class="project-card__cover" src={cover} alt="" loading="lazy" />}
+  {compact && !cover && item.data.category && <ProjectSketch category={item.data.category} />}
   <div class="project-card__meta">
     <h3 class="project-card__title">{item.data.title}</h3>
-    <p class="project-card__subtitle">{subtitle}</p>
+    {(!compact || item.data.subtitle) && <p class="project-card__subtitle">{subtitle}</p>}
   </div>
 </a>

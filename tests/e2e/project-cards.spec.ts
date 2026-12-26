@@ -1,31 +1,38 @@
 import { expect, test } from '@playwright/test';
 
-/**
- * 项目入口卡片：放大 + 副标题 + 封面 5:4（设计 docs/design/2026-09-10-projects-enhancement3.md）。
- *
- * 几何断言必须用 getBoundingClientRect 实测，不能靠 class 名推断 ——
- * `aspect-ratio` 是布局约束，只有真实盒尺寸能证明它生效。
- * 视口固定 1440：设计稿的实测值（3 列、卡片宽 348.8）都在这个宽度下取得。
- */
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test('目录网格恰好三条轨道，每张卡片宽高比 5:4', async ({ page }) => {
+test('与非门支持键盘、点击和全部输入组合', async ({ page }) => {
   await page.goto('projects/');
-  const grid = page.locator('.project-grid').first();
-  const tracks = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
-  expect(tracks).toBe(3);
+  const a = page.getByRole('button', { name: '输入 A' });
+  const b = page.getByRole('button', { name: '输入 B' });
+  const value = page.locator('.nand output');
+  await expect(value).toHaveText('1');
+  await expect(a).toHaveAttribute('aria-pressed', 'true');
+  await expect(b).toHaveAttribute('aria-pressed', 'false');
+  await b.press('Space');
+  await expect(value).toHaveText('0');
+  await a.click();
+  await expect(value).toHaveText('1');
+  await b.click();
+  await expect(value).toHaveText('1');
+  await expect(a).toHaveText('0');
+  await expect(b).toHaveText('0');
+});
 
-  const cards = page.locator('.project-card');
-  const count = await cards.count();
-  expect(count).toBeGreaterThan(0);
-  for (let index = 0; index < count; index += 1) {
-    const ratio = await cards.nth(index).evaluate((el) => {
-      const rect = el.getBoundingClientRect();
-      return rect.width / rect.height;
-    });
-    // 5 / 4 = 1.25；±0.02 容差吸收边框与亚像素取整
-    expect(ratio, `第 ${index} 张卡片`).toBeGreaterThan(1.23);
-    expect(ratio, `第 ${index} 张卡片`).toBeLessThan(1.27);
+test('展台下方项目按双栏显示，手机上单栏且没有横向溢出', async ({page}) => {
+  await page.goto('projects/');
+  const groups = page.locator('.project-group');
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({width, height: 850});
+    const [first, second] = await groups.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect()));
+    if (width === 1440) {
+      expect(first.top).toBeCloseTo(second.top);
+      expect(second.left).toBeGreaterThan(first.right);
+    } else {
+      expect(second.top).toBeGreaterThanOrEqual(first.bottom);
+      expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(width);
+    }
   }
 });
 
@@ -51,18 +58,15 @@ test('副标题截断为两行且不撑破卡片', async ({ page }) => {
   expect(contained).toBe(true);
 });
 
-test('有封面卡的可见封面高显著高于 3:2 时代', async ({ page }) => {
+test('紧凑项目封面不遮住标题和副标题', async ({page}) => {
   await page.goto('projects/');
   const card = page.locator('.project-card', { hasText: 'Fixture 富内容项目' });
-  // 封面绝对定位铺满整卡，可见部分 = 卡高 − 信息条高。
-  // 3:2 时代实测可见封面 145.2–164.2px；5:4 后按设计实测应 ≥ 191.7px（卡宽 348.8 时）。
-  const visibleCover = await card.evaluate((el) => {
-    const cardRect = el.getBoundingClientRect();
-    const meta = el.querySelector('.project-card__meta')?.getBoundingClientRect();
-    if (!meta) return 0;
-    return cardRect.height - meta.height;
-  });
-  expect(visibleCover).toBeGreaterThan(170);
+  const cover = card.locator('img');
+  await cover.scrollIntoViewIfNeeded();
+  await expect.poll(() => cover.evaluate(img => img instanceof HTMLImageElement && img.naturalWidth || 0)).toBeGreaterThan(0);
+  const image = await cover.boundingBox();
+  const title = await card.locator('.project-card__title').boundingBox();
+  expect(image!.x + image!.width).toBeLessThanOrEqual(title!.x);
 });
 
 test('信息条容器承载标题与副标题（结构断言）', async ({ page }) => {

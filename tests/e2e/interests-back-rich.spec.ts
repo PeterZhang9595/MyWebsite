@@ -44,6 +44,8 @@ test('翻面后背面渲染富文本且公式不撑宽浮层', async ({ page }) 
   await expect(body.locator('.katex-display')).toBeVisible();
   await expect(body.locator('img[src$="social/default.png"]')).toBeVisible();
   await expect(body.locator('ul li').first()).toBeVisible();
+  await expect(body.locator('.callout-title')).toHaveText('技巧', { useInnerText: true });
+  await expect(body.locator('.callout')).toHaveCSS('box-shadow', /3px 4px/);
 
   // fixture 的背面公式刻意超出 68ch 窄栏：应横向滚动而非把浮层撑宽
   const overflow = await body.locator('.katex-display').evaluate((el) => ({

@@ -1,0 +1,14 @@
+---
+import type { ProjectCategory } from '../../lib/project-categories';
+const { category } = Astro.props as { category: ProjectCategory };
+const sketches: Record<ProjectCategory, string> = {
+  'course-assignment': 'M13 18h14a14 14 0 0 1 0 28H13ZM3 24h10M3 40h10M51 32h10 M41 32a5 5 0 1 0 10 0 5 5 0 1 0-10 0',
+  'personal-tool': 'M6 12H50V48H6ZM6 20H50M10 16h2m3 0h2M14 28l6 5-6 5M23 39h8M40 29H55V55L47 49L40 55Z',
+  competition: 'M8 9V53H57M12 44L24 32L33 35L50 13M13 35l1 -1m5 7 1 -1m4 -16 1 -1m8 5 1 -1m3 9 1 -1m5 -13 1 -1m3 4 1 -1m5 -13 1 -1M14 49h4m6 -6h4m6 2h4m6 -11h4m6 -12h4',
+  research: 'M9 12H55V52H9ZM24 12V24H40V38H55M9 38H24V52M14 19L15 19M16 19V31H32V45H46M43 41L47 45L43 49M46 18h4v4h-4Z',
+  'large-project': 'M32 7L57 20L32 33L7 20ZM7 30L32 43L57 30M7 40L32 53L57 40M20 20L32 14L44 20L32 26ZM7 20v5m50 -5v5M32 33v5m0 5v5',
+};
+---
+<svg viewBox="0 0 64 64" aria-hidden="true" width="64" height="64">
+  <path d={sketches[category]} stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

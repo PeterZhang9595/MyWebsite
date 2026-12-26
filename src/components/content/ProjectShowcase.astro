@@ -1,0 +1,80 @@
+---
+import { directChildren, loadPublicContent } from '../../lib/content-repository';
+import { contentPath, withBase } from '../../lib/urls';
+import type { Lang } from '../../lib/types';
+
+const { lang } = Astro.props as { lang: Lang };
+const zh = lang === 'zh';
+const topic = 'notes/topic-18901d9103';
+const notes = await loadPublicContent('notes', 'zh');
+const labs = directChildren(notes, topic).articles.filter(note => note.data.tags.includes('Nand2Tetris'));
+---
+<section class="showcase" aria-labelledby="featured-title">
+  <div class="showcase-copy">
+    <span>{zh ? '计算机系统 · 课程项目' : 'Computer systems · Coursework'}</span>
+    <h2 id="featured-title">Nand2Tetris</h2>
+    <p>{zh ? '从一个与非门开始，搭一台 Hack 计算机，再为它写一个汇编器。' : 'From a single NAND gate to a Hack computer and its assembler.'}</p>
+    {labs.length > 0 && (
+      <details>
+        <summary>{zh ? `${labs.length} 个实验` : `${labs.length} lab notes in Chinese`}</summary>
+        <ol lang="zh-CN">
+          {labs.map(({data}) => (
+            <li><a href={withBase(contentPath('zh', data.slug))}>{data.title.replace(/^Nand2Tetris \d+ · /, '')}</a></li>
+          ))}
+        </ol>
+      </details>
+    )}
+  </div>
+  <figure class="nand">
+    <div class="nand-circuit" role="group" aria-label={zh ? '与非门' : 'NAND gate'}>
+      <svg viewBox="0 0 340 145" aria-hidden="true">
+        <defs>
+          <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5">
+            <path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="currentColor" stroke-width=".6" opacity=".5"/>
+          </pattern>
+        </defs>
+        <g stroke="currentColor" fill="none" stroke-width=".7" opacity=".46">
+          <path stroke-dasharray="4 3" d="M101 7V137M224 7V137M70 72.5H280M153 8V137"/>
+          <path d="M90 25H232M90 120H232"/>
+          <circle cx="153" cy="72.5" r="47.5" stroke-dasharray="2 4"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M107 31H159a47.5 47.5 0 0 1 0 95H107Z" stroke="none" fill="url(#hatch)"/>
+          <path d="M101 25H153a47.5 47.5 0 0 1 0 95H101Z" fill="var(--bg)"/>
+          <circle cx="212.5" cy="72.5" r="12" fill="var(--bg)"/>
+          <path class="wire-a" d="M27 40H72V51H101"/>
+          <path class="wire-b" d="M27 105H72V94H101"/>
+          <path class="wire-y" stroke="var(--signal)" d="M224.5 72.5H313"/>
+        </g>
+        <text x="144" y="79" font-style="italic" font-size="22" text-anchor="middle" fill="currentColor">AND</text>
+      </svg>
+      <button type="button" data-pin="A" id="nand-a" aria-pressed="true" aria-label={zh ? '输入 A' : 'Input A'} disabled>1</button>
+      <button type="button" data-pin="B" id="nand-b" aria-pressed="false" aria-label={zh ? '输入 B' : 'Input B'} disabled>0</button>
+      <output data-pin="Y" for="nand-a nand-b" aria-label={zh ? '输出 Y' : 'Output Y'}>1</output>
+    </div>
+    <figcaption>
+      <span hidden>{zh ? '切换 A、B' : 'Toggle A and B'}</span>
+      <code>NAND(1, 0) = 1</code>
+    </figcaption>
+  </figure>
+</section>
+
+<script>
+  const gate = document.querySelector<HTMLElement>('.nand')!;
+  const inputs = gate.querySelectorAll('button');
+  const result = gate.querySelector('output')!;
+  gate.querySelector('figcaption span')!.removeAttribute('hidden');
+  for (const input of inputs) {
+    input.disabled = false;
+    input.addEventListener('click', () => {
+      const on = input.getAttribute('aria-pressed') !== 'true';
+      input.setAttribute('aria-pressed', String(on));
+      input.textContent = on ? '1' : '0';
+      const [a, b] = Array.from(inputs, el => Number(el.textContent));
+      const y = 1 - a * b;
+      result.value = String(y);
+      result.classList.toggle('low', y === 0);
+      gate.querySelector('code')!.textContent = `NAND(${a}, ${b}) = ${y}`;
+    });
+  }
+</script>

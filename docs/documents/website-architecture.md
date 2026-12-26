@@ -2,8 +2,7 @@
 
 ## 文档状态
 
-- 当前版本：网站基础版本
-- 验收日期：2026-09-04
+- 最近验收日期为 2026-12-26，涉及项目展台、兴趣明信片和笔记提示块。
 - 适用部署：GitHub Pages 项目站点 `/MyWebsite/`
 - 相关设计：[网站基础版本设计](../design/2026-09-03-website-setup.md)
 - 实现记录：[网站基础版本记录](../records/2026-09-03-website-setup.md)
@@ -62,11 +61,12 @@ src/content/ + src/data/ + src/site.config.ts
 | Tips 首页 | `/tips/` | `/en/tips/` | 两个明确的 `tips/index.astro` |
 | Tips 详情 | `/tips/:slug/` | `/en/tips/:slug/` | `[slug].astro` |
 | Projects 首页 | `/projects/` | `/en/projects/` | 两个明确的 `projects/index.astro` |
-| Projects 详情 | `/projects/:slug/` | `/en/projects/:slug/` | `[slug].astro` |
-| Interests | `/interests/` | `/en/interests/` | 两个明确的 `interests/index.astro` |
+| Projects 目录与详情 | `/projects/**` | `/en/projects/**` | `projects/[...slug].astro` |
+| Interests 首页 | `/interests/` | `/en/interests/` | 两个语言版本的 `interests/index.astro` |
+| Interests 分类 | `/interests/**` | `/en/interests/**` | `interests/[...slug].astro` |
 | 404 | `/404.html` | 同一双语页面 | `src/pages/404.astro` |
 
-Notes 支持多层目录。Tips 和 Projects 的首版公开路由是单层详情页，新增更深层级前需要先把对应路由改为 catch-all 并补充测试。
+Notes 和 Projects 支持多层目录。Tips 详情使用单层路由。兴趣首页列出根目录下直接可见的分类。
 
 ## 4. 布局与页面组合
 
@@ -81,9 +81,10 @@ Notes 支持多层目录。Tips 和 Projects 的首版公开路由是单层详�
 
 `src/layouts/ContentLayout.astro` 负责内容页路径、标题、描述和文章容器，并为代码块添加复制按钮。栏目页与详情页的公共实现位于 `src/components/pages/`：
 
-- `SectionIndexPage.astro`：Notes、Tips、Projects 栏目首页；
-- `ContentItemPage.astro`：目录、文章、Tip 和 Project 详情；
-- `InterestsPage.astro`：首版单长页兴趣内容。
+- 笔记入口和阅读页使用 `src/components/notes/Notebook.astro`，Tips 首页使用 `SectionIndexPage.astro`。
+- `ProjectSectionIndex.astro` 组合 `ProjectShowcase.astro` 和紧凑模式的 `ProjectDirectoryView.astro`。项目子目录和详情由 `ContentItemPage.astro` 分派，子目录保留大卡片。
+- `InterestsHome.astro` 生成明信片及独立分类链接。`InterestsCategoryPage.astro` 使用 `FlipCard.astro` 和 `public/scripts/interests.js` 展示图片墙及翻面阅读。
+- 正文与兴趣卡背面共用 `src/lib/markdown-shared.ts` 中的提示块解析器。类型、文字和图标由 `src/plugins/remark-callouts.ts` 输出，`src/styles/prose.css` 引入 `callouts.css`。静态构建无需读取独立写作器或私人笔记库。
 
 ## 5. 内容仓库与校验
 

@@ -58,3 +58,29 @@ $$
 
 > [!NOTE]
 > Fixture 富内容提示块。
+
+> [!IMPORTANT]
+> 重点包含 `policy.step()` 和 **粗体**。
+
+> [!TIP]
+> - 保留列表
+> - 以及 $x^2$
+>
+> ![提示块内的图](./rich-content-image.png)
+
+> [!WARNING]
+> 检查窄屏
+> $$L_{VAE-Recon}(\phi,\theta)=-E_{x\sim p_{data}(x),z\sim q_{\phi}(\cdot|x)}[\log p_{\theta}(x|z)]$$
+>
+> ```ts
+> const veryLongLine = "This code should scroll inside the bookmark and never expand the reading column even on a narrow screen.";
+> ```
+>
+> $$
+> a_1 + a_2 + a_3 + a_4 + a_5 + a_6 + a_7 + a_8 + a_9 + a_{10} + a_{11} + a_{12} + a_{13} + a_{14} + a_{15} + a_{16} + a_{17} + a_{18}
+> $$
+
+> 普通引用
+
+> [!UNKNOWN]
+> 未知类型

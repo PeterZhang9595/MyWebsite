@@ -86,4 +86,9 @@
   .nb-feature a{font-size:15px;gap:6px}
   .nb .nb-entry:not([hidden]){grid-template-columns:1fr;gap:4px}
   .nb-reader .prose{font-size:17px}
+  /* 单行长公式可能与提示块相邻，限制在阅读列内，避免整页左右滑动。 */
+  .nb-reader .prose p > .katex:only-child {
+    display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden;
+    vertical-align:middle; padding-block:.18em; scrollbar-width:thin;
+  }
 }

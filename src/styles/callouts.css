@@ -1,0 +1,75 @@
+.callout--note { --edge: #efb938; --ribbon: #ffcf57; --label: #805406; }
+.callout--important { --edge: #ee796b; --ribbon: #ff9384; --label: #af3b32; }
+.callout--tip { --edge: #55b49c; --ribbon: #75cbb4; --label: #15674e; }
+.callout--warning { --edge: #f39649; --ribbon: #ffb46d; --label: #944507; }
+
+/* 纸面固定为亮色。嵌套文字、链接和表格也按纸面取色。 */
+:is(.prose, [data-body]) .callout {
+  color-scheme: light;
+  --bg: #fff;
+  --text: #282828;
+  --heading: #282828;
+  --muted: #505050;
+  --divider: #deded8;
+  --focus: #6657c8;
+  position: relative;
+  margin: 1.2rem 4px 1.2rem 0;
+  padding: .75rem 2.625rem .75rem 1.125rem;
+  border: 1.5px solid var(--edge);
+  border-radius: 7px;
+  color: var(--text);
+  background: #fff;
+  box-shadow: 3px 4px 0 var(--edge), 4px 8px 11px -5px #462a131c;
+  overflow-wrap: anywhere;
+}
+:is(.prose, [data-body]) .callout::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: -2px;
+  width: 17px;
+  height: 27px;
+  background: linear-gradient(#0002,transparent 5px),var(--ribbon);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);
+  pointer-events: none;
+}
+:is(.prose, [data-body]) .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 3px;
+  padding-right: 26px;
+  color: var(--label);
+  font: 600 .75rem/1.25rem var(--ui);
+  letter-spacing: .08em;
+}
+.callout-title:lang(zh) > [lang=en], .callout-title:not(:lang(zh)) > [lang=zh] { display: none; }
+.callout-title svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.callout > p:only-of-type:not(:has(.katex, img)) { text-wrap: balance; }
+/* 单行双美元公式也会被解析成行内 KaTeX。超长时只滚动公式本身。 */
+.callout .katex:not(.katex-display > .katex) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: .18em;
+  vertical-align: middle;
+  scrollbar-width: thin;
+}
+:is(.prose, [data-body]) .callout > .callout-title + * { margin-top: 0; }
+:is(.prose, [data-body]) .callout > :last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  :is(.prose, [data-body]) .callout { padding: .625rem .875rem; }
+}
+:root[data-theme] :is(.prose, [data-body]) .callout :not(pre) > code { color: #a23625; }
+:root[data-theme] :is(.prose, [data-body]) .callout :is(mark.study-point, .study-formula .katex-display > .katex) { --ink: #ffeb72; }
+:root[data-theme] :is(.prose, [data-body]) .callout mark.writing-progress { --ink: #a9f1c1; }

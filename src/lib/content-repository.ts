@@ -11,6 +11,7 @@ export interface ContentItem {
     draft: boolean; tags: string[]; order?: number; status?: string; category?: ProjectCategory; technologies?: string[];
     /** 仅 projects：卡片底部信息条的副标题，未填写时由 ProjectCard 回退到 description */
     subtitle?: string;
+    cards?: { title: string; body: string; image?: ImageMetadata; alt?: string; subtitle?: string; frame?: string }[];
     repositoryUrl?: string; demoUrl?: string; cover?: ImageMetadata; publishedAtOverride?: Date; updatedAtOverride?: Date;
   };
   entry: any;

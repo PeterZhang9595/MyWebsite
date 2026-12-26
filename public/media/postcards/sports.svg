@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 152" width="300" height="152">
+  <defs>
+    <linearGradient id="pz-sky" x2="0" y2="1"><stop stop-color="#e98c91"/><stop offset=".75" stop-color="#ffd6ae"/></linearGradient>
+    <pattern id="pz-dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle fill="#170e2d" r=".58" cx="1" cy="1" opacity=".21"/></pattern>
+  </defs>
+  <rect width="300" height="152" fill="url(#pz-sky)"/>
+  <g transform="translate(0 -11)">
+  <circle cx="201" cy="65" r="33" fill="#fff3cb"/>
+  <path fill="#cf737f" d="M0 74l46 -18 15 4 34 -8 50 18 24 -2 51 5 54 -15 26 3v33H0Z"/>
+  <path d="M0 82Q65 69 128 80T300 73V152H0" fill="#944d6e"/>
+  <path d="M0 89H300V152H0Z" fill="#ffb798"/>
+  <g fill="none" stroke="#673959"><path d="M-10 73H319M-10 76H319M52 75v21M134 75v18M260 75v20" stroke-width="3"/><path d="M-12 91Q16 62 52 91Q90 64 134 89Q199 61 260 89Q285 70 310 82" stroke-width="1.5"/></g>
+  <path d="M0 103H76M13 99H34M115 98H143M247 97h35m-23 16h40m-250 4h44" stroke="#d57273" stroke-width="2"/>
+  <path d="M176 93H220M189 99H209M169 105H229M192 112H217" stroke="#ffe6b9" stroke-width="3"/>
+  </g>
+  <path fill="#bf6269" d="M0 101Q62 110 98 113T300 125V152H0Z"/>
+  <path fill="#f17f6b" d="M0 108Q128 118 300 132V152H0Z"/>
+  <path d="M-1 143L301 150M0 129L300 144" stroke="#ffdab7" fill="none" stroke-width="1.5"/>
+  <g fill="#241c35" transform="translate(104 78)">
+  <!-- 远侧手臂向前，近侧腿迈出。 -->
+  <path fill="#3c2543" d="M0 10Q2 9 4 12L10 19L17 12L17 9L19 7L22 8Q24 10 21 13L19 14L12 24Q10 26 8 24L-2 15Z"/>
+  <path d="M-9 30L-20 43Q-22 45-24 43L-36 35L-39 38Q-42 39-41 36L-38 30L-35 30L-23 37L-15 26Z" fill="#3c2543"/>
+  <path d="M-4 3C-7-5 6-6 6 1L7.5 4L6 4.5L5.5 7Q5 8 2 7L0 12L-5 10Z"/>
+  <path d="M-4 8Q1 8 3 12L1 20L-3 27L-9 28L-15 25L-10 16Q-9 10-4 8Z"/>
+  <path d="M-14 24L-4 24L7 31Q10 32 10 36L13 48L18 51Q20 53 17 53L9 53L8 50L4 37L-7 34L-10 38L-17 33Z"/>
+  <path d="M-5 9Q-2 10-4 14L-19 15L-19 22L-17 24L-18 27L-21 27L-22.5 24L-24 14Q-25 11-21 11Z"/>
+  </g>
+  <path stroke="#673856" d="M53 30q5 -2 9 3q2 -6 8 -6M72 43q4 -2 7 2q1 -4 6 -5" fill="none" stroke-width="1.6"/>
+  <rect width="300" height="152" fill="url(#pz-dots)"/>
+</svg>

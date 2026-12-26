@@ -30,6 +30,61 @@ function contrast(fg: string, bg: string): number {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
+test('彩边书签在明暗主题下保持白纸、可读标签与独立间距', async ({ page }) => {
+  await page.goto('notes/rich-content/');
+  const blocks = page.locator('.prose [data-callout]');
+  await expect(blocks).toHaveCount(4);
+  await expect(page.locator('.prose blockquote')).toHaveCount(2);
+  await expect(blocks.locator('.callout-title')).toHaveCount(4, {timeout: 2000});
+  expect(await blocks.locator('.callout-title').allInnerTexts()).toEqual(['笔记','重点','技巧','注意']);
+  const paper = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate(value => document.documentElement.dataset.theme = value, theme);
+    const edges = new Set();
+    let bottom = 0;
+    for (const block of await blocks.all()) {
+      const styles = await block.evaluate(el => {
+        const style = getComputedStyle(el);
+        const {top, bottom} = el.getBoundingClientRect();
+        return {top, bottom, edge: style.borderTopColor, shadow: style.boxShadow,
+          bg: style.backgroundColor, color: style.color, flag: getComputedStyle(el, '::after').clipPath,
+          title: getComputedStyle(el.querySelector('.callout-title')!).color};
+      });
+      expect(styles.bg).toBe(paper);
+      expect(styles.shadow).toContain(styles.edge);
+      expect(styles.flag).toContain('polygon');
+      expect(styles.top - bottom).toBeGreaterThanOrEqual(14);
+      bottom = styles.bottom;
+      edges.add(styles.edge);
+      for (const ink of [styles.color, styles.title]) expect(contrast(ink, styles.bg)).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(edges.size).toBe(4);
+    const inline = await blocks.locator('p code').evaluate(el => getComputedStyle(el).color);
+    expect(contrast(inline, paper)).toBeGreaterThanOrEqual(4.5);
+  }
+  await page.goto('en/notes/rich-content/');
+  await expect(page.locator('.callout-title')).toHaveText('NOTE', { useInnerText: true });
+});
+
+test('窄屏提示块可容纳列表、图片、公式和代码', async ({ page }) => {
+  await page.setViewportSize({width:320,height:800});
+  await page.goto('notes/rich-content/');
+  const blocks = page.locator('.prose [data-callout]');
+  await expect(blocks.locator('li')).toHaveCount(2);
+  const image = blocks.locator('img');
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  for (const selector of ['pre', '.katex-display', 'p > .katex']) {
+    const box = await page.locator('.callout--warning').locator(selector).evaluate(el => ({
+      overflow:getComputedStyle(el).overflowX, width:el.clientWidth, scroll:el.scrollWidth
+    }));
+    expect(box.overflow).toBe('auto');
+    expect(box.scroll).toBeGreaterThan(box.width);
+  }
+  expect(await blocks.evaluateAll(nodes => nodes.every(el => el.scrollWidth <= el.clientWidth))).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
 test('代码块渲染深色底且 data-language 由 Astro 写入', async ({ page }) => {
   await page.goto('notes/rich-content/');
   const blocks = page.locator('.prose pre.astro-code');
@@ -98,7 +153,7 @@ test('行内上下标和独立公式的运算符上下限使用缩小字号', as
 
 test('独立公式渲染并支持超宽横向滚动', async ({ page }) => {
   await page.goto('notes/rich-content/');
-  const displays = page.locator('.prose .katex-display');
+  const displays = page.locator('.prose .katex-display:not(.callout *)');
   expect(await displays.count()).toBeGreaterThanOrEqual(2);
   const overflow = await displays.last().evaluate((el) => ({
     overflowX: getComputedStyle(el).overflowX,

@@ -25,6 +25,9 @@ cards:
 
       - 列表项一
       - 列表项二
+
+      > [!TIP]
+      > 背面提示。
 ---
 
 Fixture Fixture 生活中的医学 正文。
