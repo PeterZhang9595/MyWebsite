@@ -82,7 +82,7 @@ Notes 和 Projects 支持多层目录。Tips 详情使用单层路由。兴趣�
 `src/layouts/ContentLayout.astro` 负责内容页路径、标题、描述和文章容器，并为代码块添加复制按钮。栏目页与详情页的公共实现位于 `src/components/pages/`：
 
 - 笔记入口和阅读页使用 `src/components/notes/Notebook.astro`，Tips 首页使用 `SectionIndexPage.astro`。
-- `ProjectSectionIndex.astro` 组合 `ProjectShowcase.astro` 和紧凑模式的 `ProjectDirectoryView.astro`。项目子目录和详情由 `ContentItemPage.astro` 分派，子目录保留大卡片。
+- `ProjectSectionIndex.astro` 组合精选项目组件 `FeaturedProject` 和紧凑模式的 `ProjectDirectoryView.astro`。当前精选组件 `Nand2TetrisShowcase.astro` 负责课程文案、实验链接和与非门交互。`ProjectShowcase.astro` 提供通用布局和封面插槽，`src/styles/showcase.css` 负责局部方格纸。项目子目录和详情由 `ContentItemPage.astro` 分派，子目录保留大卡片。
 - `InterestsHome.astro` 生成明信片及独立分类链接。`InterestsCategoryPage.astro` 使用 `FlipCard.astro` 和 `public/scripts/interests.js` 展示图片墙及翻面阅读。
 - 正文与兴趣卡背面共用 `src/lib/markdown-shared.ts` 中的提示块解析器。类型、文字和图标由 `src/plugins/remark-callouts.ts` 输出，`src/styles/prose.css` 引入 `callouts.css`。静态构建无需读取独立写作器或私人笔记库。
 

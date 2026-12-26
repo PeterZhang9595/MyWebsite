@@ -233,9 +233,11 @@ interface Props {
 
 ## 16. 项目与兴趣入口
 
-项目展台的 A、B 按钮切换二进制输入，只有两者都为 1 时输出 Y 为 0。无脚本时保留初始示例及可展开的实验链接。下方分类采用双栏，790px 及以下改为单栏。调整布局用 `src/styles/showcase.css`，无封面线稿在 `ProjectSketch.astro`。
+项目展台的封面使用静态方格纸，随封面滚动。调整 `src/styles/showcase.css` 中的 `.showcase-visual::before` 即可改变底色、线条和渐隐范围。每格 17px，每五格加深一次，边缘通过径向遮罩渐隐。深色主题切换为深蓝灰底。方格不接收指针事件。790px 及以下封面移到介绍下方，分类索引由双栏改为单栏。
 
-[项目桌面图](assets/2026-12-26-projects-interests/projects1440.png) · [项目手机图](assets/2026-12-26-projects-interests/projects390.png)
+当前精选项目为 Nand2Tetris。A、B 按钮切换二进制输入，只有两者都为 1 时输出 Y 为 0。无脚本时保留初始示例及可展开的实验链接。更换精选项目见[内容指南](content-authoring.md)。目录中缺少封面的项目使用 `ProjectSketch.astro` 提供的线稿。
+
+[项目桌面图](assets/2026-12-26-project-grid/projects1440.png) · [项目手机深色图](assets/2026-12-26-project-grid/projects390-dark.png) · [方格纸验收记录](../records/2026-12-26-project-grid.md)
 
 兴趣入口以纸船邮戳和六幅本地插画组成。明信片桌面三列，960px 及以下两列。点插画或按 Enter、空格翻面，Esc 恢复正面。分类名称与计数是独立链接，无脚本仍可访问。减弱动效时关闭翻转过渡。入口样式在 `src/styles/postcards.css`，分类墙样式在 `src/styles/interests.css`。
 

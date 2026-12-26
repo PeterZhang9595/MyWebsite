@@ -1,8 +1,7 @@
 ---
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import ProjectDirectoryView from './ProjectDirectoryView.astro';
-import ProjectAtmosphere from '../content/ProjectAtmosphere.astro';
-import ProjectShowcase from '../content/ProjectShowcase.astro';
+import FeaturedProject from '../content/Nand2TetrisShowcase.astro';
 import '../../styles/showcase.css';
 import { directChildren, loadPublicContent } from '../../lib/content-repository';
 import { contentSegments } from '../../lib/content-navigation';
@@ -25,12 +24,9 @@ const other = lang === 'zh' ? 'en' : 'zh';
     <i lang="en">{lang === 'zh' ? 'Peter Zhang’s Projects' : 'Peter Zhang'}</i>
   </header>
   <div class="project-section">
-    <ProjectAtmosphere />
-    <div class="project-section__body">
-      <ProjectShowcase {lang} />
-      <div class="works-index">
-        <ProjectDirectoryView {lang} compact children={[...children.directories, ...children.articles]} />
-      </div>
+    <FeaturedProject {lang} />
+    <div class="works-index">
+      <ProjectDirectoryView {lang} compact children={[...children.directories, ...children.articles]} />
     </div>
   </div>
 </ContentLayout>

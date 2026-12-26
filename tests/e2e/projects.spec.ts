@@ -85,12 +85,56 @@ test('卡片悬停变灰而非边框变紫', async ({ page }) => {
   expect(border).not.toBe(focusPurple);
 });
 
-test('项目首页存在散点背景氛围层', async ({ page }) => {
+for (const route of ['projects/', 'en/projects/']) {
+  test(`${route} 移除散点，只有封面带静态渐隐方格`, async ({ page }) => {
+    await page.goto(route);
+    expect(await page.locator('.project-atmosphere, .project-atmosphere__dot').count()).toBe(0);
+    const visual = page.locator('.showcase-visual');
+    await expect(visual).toBeVisible();
+    for (const width of [1440, 791, 390, 320]) {
+      await page.setViewportSize({ width, height: 850 });
+      const grid = await visual.evaluate(el => {
+        const style = getComputedStyle(el, '::before');
+        const box = el.getBoundingClientRect();
+        return {
+          position: style.position, pointer: style.pointerEvents, animation: style.animationName,
+          lines: style.backgroundImage, mask: style.maskImage,
+          bottom: box.bottom - parseFloat(style.bottom),
+          directory: document.querySelector('.works-index')!.getBoundingClientRect().top,
+          overflow: document.documentElement.scrollWidth - innerWidth,
+        };
+      });
+      expect(grid.position).toBe('absolute');
+      expect(grid.lines).toContain('linear-gradient');
+      expect(grid.mask).toContain('radial-gradient');
+      expect(grid.animation).toBe('none');
+      expect(grid.pointer).toBe('none');
+      expect(grid.bottom).toBeLessThanOrEqual(grid.directory);
+      expect(grid.overflow).toBe(0);
+    }
+  });
+}
+
+test('换成普通图片后，方格仍留在封面区域内', async ({ page }) => {
+  await page.setViewportSize({ width: 791, height: 850 });
   await page.goto('projects/');
-  await expect(page.locator('.project-atmosphere')).toBeVisible();
-  await expect(page.locator('.project-atmosphere__dot').first()).toBeVisible();
-  // 氛围层不响应指针
-  await expect(page.locator('.project-atmosphere')).toHaveCSS('pointer-events', 'none');
+  const bounds = await page.locator('.showcase-visual').evaluate(async el => {
+    const image = new Image();
+    image.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"/>');
+    await image.decode();
+    el.replaceChildren(image);
+    const style = getComputedStyle(el, '::before');
+    return {
+      grid: style.backgroundImage,
+      width: image.clientWidth,
+      available: el.clientWidth,
+      bottom: el.getBoundingClientRect().bottom - parseFloat(style.bottom),
+      directory: document.querySelector('.works-index')!.getBoundingClientRect().top,
+    };
+  });
+  expect(bounds.grid).toContain('linear-gradient');
+  expect(bounds.width).toBeLessThanOrEqual(bounds.available);
+  expect(bounds.bottom).toBeLessThanOrEqual(bounds.directory);
 });
 
 test('进行中项目详情页显示蓝色波纹状态灯', async ({ page }) => {

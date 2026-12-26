@@ -1,18 +1,14 @@
 .works-heading, .project-section {
   --ink: light-dark(#1e516b, #92cada);
-  --signal: light-dark(#af4427, #ffa68e);
   --pencil: light-dark(#53616a, #c4beb6);
 }
 .works-heading {
   display: flex;
   gap: 1rem;
   align-items: baseline;
-  position: relative;
-  z-index: 1;
 }
 .works-heading h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; }
 .works-heading i { font-size: clamp(.95rem, 1.5vw, 1.3rem); color: var(--ink); }
-.project-section .project-atmosphere { opacity: .52; }
 .showcase {
   display: grid;
   grid-template-columns: 44% 52%;
@@ -48,60 +44,38 @@
 .showcase details[open] summary::after { content: '−'; }
 .showcase ol { margin: .25rem 0; padding-left: 1.7rem; }
 .showcase li { padding: .18rem 0; }
-.nand { width: min(100%, 510px); margin: 1.05rem auto 0; color: var(--ink); }
-.nand-circuit { position: relative; }
-.nand svg { display: block; width: 100%; }
-.nand [data-pin] {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  top: 27.59%;
-  left: 8%;
-  width: clamp(44px, 5.2vw, 62px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  padding: 0;
-  border: 1.6px solid var(--ink);
-  border-radius: 50%;
-  color: var(--ink);
-  background: var(--bg);
-  font: 1.25rem/1 var(--mono);
-}
-.nand button:enabled { cursor: pointer; }
-.nand button:enabled:hover { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ink) 12%, transparent); }
-.nand [data-pin]::before {
-  content: attr(data-pin);
-  position: absolute;
-  bottom: calc(100% + .25rem);
-  font: italic 1.1rem Georgia, serif;
+.showcase-visual {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 510px);
+  margin: 1.05rem auto 0;
   color: var(--ink);
 }
-.nand [data-pin="B"] { top: 72.41%; }
-.nand [data-pin="B"]::before { bottom: auto; top: calc(100% + .25rem); }
-.nand button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
-.nand output[data-pin] {
-  left: 92%;
-  top: 50%;
-  background: var(--signal);
-  color: var(--bg);
-  border-color: var(--signal);
-  outline: 1px solid color-mix(in srgb, var(--signal) 45%, transparent);
-  outline-offset: 4px;
+.showcase-visual > :is(img, svg, picture),
+.showcase-visual > picture img { display: block; max-width: 100%; height: auto; margin: auto; }
+.showcase-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  /* 封面偏高时，方格外延也要小于展台与目录间的留白。 */
+  inset: max(-15%, -3.5vw, -2.5rem) -18%;
+  pointer-events: none;
+  --unit: 17px;
+  --major-unit: calc(5 * var(--unit));
+  --minor: color-mix(in srgb, var(--ink) 10%, transparent);
+  --major: color-mix(in srgb, var(--ink) 11%, transparent);
+  background-color: light-dark(#f2f8fc, #1f303a);
+  background-image:
+    linear-gradient(to right, var(--minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--major) 1px, transparent 1px);
+  background-size:
+    var(--unit) var(--unit), var(--unit) var(--unit),
+    var(--major-unit) var(--major-unit), var(--major-unit) var(--major-unit);
+  background-position: center;
+  mask-image: radial-gradient(ellipse closest-side, #000 45%, transparent 100%);
 }
-.nand output.low { background: var(--bg); color: var(--signal); }
-.nand:has(#nand-a[aria-pressed=false]) .wire-a,
-.nand:has(#nand-b[aria-pressed=false]) .wire-b,
-.nand:has(.low) .wire-y { stroke-dasharray: 3 3; }
-.nand figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem 1.2rem;
-  margin-top: 1.6rem;
-  color: var(--pencil);
-  font: .9rem var(--ui);
-}
-.nand code { color: var(--signal); font: .98rem var(--mono); }
 .works-index {
   --sketch: clamp(48px, 5.4vw, 72px);
   --gutter: clamp(.75rem, 1.4vw, 1.2rem);
@@ -156,11 +130,10 @@
 @media (max-width: 790px) {
   .showcase { display: block; margin: 1.7rem 0; }
   .showcase p { max-width: none; }
-  .nand { max-width: 370px; margin-top: 1.7rem; }
-  .nand figcaption { margin-top: 2.25rem; }
+  .showcase-visual { max-width: 370px; margin-top: 1.7rem; }
+  .showcase-visual::before { inset: max(-7%, -1.5rem) max(-18%, -6vw); }
   .works-index { grid-template-columns: minmax(0, 1fr); }
   .works-index .project-group { padding: 1rem 0; }
-  .project-section .project-atmosphere__dot:not(:nth-child(4n + 1)) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .works-index .project-card:hover { transform: none; }

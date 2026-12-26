@@ -234,7 +234,9 @@ order: 1
 
 首页会把所有已发布的一级项目按 `category` 分组，每组内按 `order` → 标题 → slug 排序。点击条目进入对应项目页。
 
-首页的实验清单由 `ProjectShowcase.astro` 生成。它从中文专题 `notes/topic-18901d9103` 的直属公开文章中筛选带 `Nand2Tetris` 标签的实验，英文页也链接这些中文原文。根文件的标题和描述参与页面元数据，正文不在展台下重复展示。
+首页当前的实验清单由 `Nand2TetrisShowcase.astro` 生成。它从中文专题 `notes/topic-18901d9103` 的直属公开文章中筛选带 `Nand2Tetris` 标签的实验，英文页也链接这些中文原文。根文件的标题和描述参与页面元数据，正文不在展台下重复展示。
+
+要更换首页精选项目，在 `src/components/pages/ProjectSectionIndex.astro` 中将 `FeaturedProject` 的导入改为新组件。新组件接收 `lang`，向 `ProjectShowcase` 传入分类文案 `eyebrow`、标题 `title` 和简介 `description`。用 `slot="visual"` 放置图片、线稿或交互图，默认插槽可放项目链接。方格纸由展台绘制，透明图片能露出底纹。项目卡片的 `cover` 字段单独控制目录缩略图。
 
 ### 7.3 单页项目与目录项目
 
@@ -286,12 +288,7 @@ src/content/projects/zh/
   - **详情页**：标题下 `.project-facts` 渲染波纹状态灯（中心点 + 两个延时扩散环）+ 状态文字标签（中文/英文按 `lang` 切换）。
   - **目录卡片**：**不再渲染状态角标**（2026-09-10 迭代移除，卡片左上角那颗 8px 圆点已删）。状态信息只在详情页呈现，目录页不显示。
 - **技术栈图标**：`technologies` 数组里写出的技术名，如果命中 `src/data/tech-icons.ts` 的收录表（Simple Icons），会内联渲染对应品牌 SVG 图标（构建期内联、零运行时请求）。未收录的技术回退为纯文本，不会伪造品牌图标。当前已收录：Python、Go、TypeScript、Astro、PyTorch。新增技术请同时把 SVG path 补进 `src/data/tech-icons.ts` 并注明许可来源。
-- **散点背景氛围层**：仅项目栏目首页（`/projects/`、`/en/projects/`）渲染，其他栏目不渲染。
-  - **全视口固定背景**：`position: fixed; inset: 0`，铺满整个浏览器视口（含左右留白与页脚区），滚动时静止不动。
-  - **数量 1200**、直径 2–4.5px、不透明度 0.12–0.26；固定种子伪随机（LCG），构建期静态渲染，零运行时 JS / Canvas。
-  - `showcase.css` 将背景层整体不透明度设为 0.52。790px 及以下每四个点只展示一个。
-  - 缓慢浮动动画只动画 `transform`（GPU 合成）；`prefers-reduced-motion: reduce` 时完全关闭。
-  - 采样逻辑抽在 `src/lib/atmosphere-dots.ts`（可单测）；调整参数见该文件与设计文档。
+- 中英文项目首页仅在精选封面下显示[局部方格纸](visual-and-interaction-system.md#16-项目与兴趣入口)，标题和分类索引沿用主题底色。
 - 首页分类索引在宽屏分两列，窄屏单列。子目录使用 5:4 卡片，网格列宽下限为 300px，560px 及以下单列。
 
 ## 8. Interests

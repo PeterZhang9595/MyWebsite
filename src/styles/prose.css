@@ -8,8 +8,6 @@
 .project-group { margin: 2.75rem 0; }
 .project-group__title { color: var(--heading); font-size: 1.25rem; line-height: 1.3; margin: 0 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--divider); }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
-.project-section { position: relative; }
-.project-section__body { position: relative; z-index: 1; }
 .project-card { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; border: 1px solid var(--divider); border-radius: .5rem; background: color-mix(in srgb, var(--bg) 25%, transparent); text-decoration: none; transition: filter .18s ease, background-color .18s ease, transform .18s ease; }
 .project-card:hover { filter: saturate(.35) brightness(.985); transform: translateY(-1px); }
 .project-card:active { transform: translateY(0); }
@@ -25,26 +23,7 @@
 .project-card--bare { display: grid; place-items: center; }
 /* 无封面卡没有需要避让的图，信息条改回静态并交给 place-items 居中 */
 .project-card--bare .project-card__meta { position: static; padding: 1rem; text-align: center; background: transparent; border-top: 0; }
-.project-atmosphere { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-/* 静态 transform 必须与 @keyframes dot-float 的 from 完全一致：
-   否则动画启动时浏览器会先把「静态值 → from」当作一段插值渲染，
-   导致刷新后所有点短暂整体平移（约 2s）才进入正常往复。 */
-.project-atmosphere__dot { position: absolute; border-radius: 50%; background: var(--text); transform: translate3d(-5px, 0, 0); }
-@keyframes dot-float {
-  from { transform: translate3d(-5px, 0, 0); }
-  to { transform: translate3d(5px, -14px, 0); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .project-atmosphere__dot { animation-name: dot-float; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; animation-fill-mode: both; }
-}
 @media (max-width: 560px) { .content-page--wide { width: 92%; } .project-grid { grid-template-columns: 1fr; } }
-/* Projects 目录页点云密集区：正文与描述用最深的正文色而非 muted/heading，
-   避开点云颜色区间（点用 var(--text)），避免字与点视觉混淆。仅作用于本页容器。 */
-.project-section .content-header h1 { color: var(--text); }
-.project-section .content-description { color: var(--text); }
-.project-section .prose { color: var(--text); }
-.project-section .prose :not(pre) > code { color: #1a1a1a; }
-:root[data-theme='dark'] .project-section .prose :not(pre) > code { color: #f4f1eb; }
 .content-header h1 { color: var(--heading); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 .5rem; }
 .content-description { color: var(--muted); margin: 0 0 1rem; }
 .article-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--muted); font: .85rem/1.4 var(--ui); margin-bottom: 2rem; }
