@@ -1,0 +1,58 @@
+---
+import BoatPostmark from '../icons/BoatPostmark.astro';
+import type { Lang } from '../../lib/types';
+
+interface Props { lang: Lang; category: string }
+const { lang, category } = Astro.props;
+const zh = lang === 'zh';
+const hints = {
+  zoomed: zh ? '再点一次翻开 · Esc 关闭' : 'Click again to flip · Esc to close',
+  note: zh ? '再点一次关闭 · Esc 关闭' : 'Click again to close · Esc to close',
+  letter: zh ? '上下滚动阅读 · Esc 关闭' : 'Scroll to read · Esc to close',
+  photo: zh ? '放大图片' : 'Enlarge image',
+};
+---
+<template data-reader>
+  <div class="interests-overlay" role="dialog" aria-modal="true" data-state="closed" hidden
+    aria-label={zh ? '放大查看' : 'Enlarged view'} data-hints={JSON.stringify(hints)}>
+    <div class="interests-overlay__scrim" data-close></div>
+    <button type="button" class="interests-overlay__close" data-close>{zh ? '关闭' : 'Close'}</button>
+    <button type="button" class="interests-overlay__return" data-return>{zh ? '看正面' : 'View front'}</button>
+    <div class="interests-overlay__stage">
+      <div class="interests-overlay__inner">
+        <div class="interests-overlay__face interests-overlay__front" role="button" tabindex="0" aria-label={hints.zoomed}>
+          <div class="interests-overlay__front-media" data-media></div>
+        </div>
+        <div class="interests-overlay__face interests-overlay__back">
+          <div class="interests-overlay__back-scroll" tabindex="0" role="region"
+            aria-label={zh ? '卡片正文，内容较长时可上下滚动' : 'Postcard text, scroll for more'}>
+            <article class="interests-overlay__doc">
+              <div class="post-stamp" aria-hidden="true">
+                <div data-stamp></div>
+                <BoatPostmark />
+              </div>
+              <div class="post-title">
+                <span>{category}　/　{zh ? '手记' : 'Journal'}</span>
+                <h2 class="interests-overlay__back-title" data-title></h2>
+              </div>
+              <div data-body></div>
+              <svg class="post-line" aria-hidden="true" width="112" height="32" viewBox="0 0 142 32" stroke="currentColor" stroke-width="1.55" fill="none">
+                <path d="M4 8Q20 1 36 14Q43 3 61 3L74 19Q58 16 46 27Q25 15 16 25ZM36 14L46 27M2 12L15 30Q31 19 45 30Q64 19 77 23M82 24Q98 25 103 17T91 17Q95 23 128 8"/>
+                <path d="M49 6l13 20-6-1-2 4L43 9" stroke="#bf4634" fill="#bf4634"/>
+              </svg>
+            </article>
+          </div>
+          <span class="post-decoration" aria-hidden="true"></span>
+          <span class="post-progress" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <p class="interests-overlay__hint" data-hint></p>
+  </div>
+</template>
+<template data-viewer>
+  <dialog data-photo aria-label={hints.photo}>
+    <img alt="" />
+    <button type="button">{zh ? '返回正文 ×' : 'Back to text ×'}</button>
+  </dialog>
+</template>

@@ -90,11 +90,11 @@ test.describe('兴趣分类页', () => {
     await expect(page.locator('.interests-category__count')).toHaveText('8 张图片');
   });
 
-  test('缺少 image 时渲染 CSS 占位而非破图', async ({ page }) => {
+  test('缺少 image 时使用分类插画', async ({ page }) => {
     await page.goto('interests/sports/');
     const card = page.locator('.interests-wall .flip-card').last();
     await expect(card.locator('.flip-card__image')).toHaveCount(0);
-    await expect(card.locator('.flip-card__placeholder-mark')).toHaveText('F');
+    await expect(card.locator('.flip-card__art')).toHaveAttribute('src', /postcards\/sports\.svg$/);
   });
 
   test('图片使用调色板帧色，显式声明优先', async ({ page }) => {
@@ -105,11 +105,12 @@ test.describe('兴趣分类页', () => {
     await expect(cards.nth(2)).toHaveAttribute('style', /--frame: #112233/);
   });
 
-  test('图注左侧色条由 --frame 派生', async ({ page }) => {
+  test('题签短划线由 --frame 派生', async ({ page }) => {
     await page.goto('interests/sports/');
     const caption = page.locator('.interests-wall .flip-card').first().locator('.flip-card__caption');
-    await expect(caption).toHaveCSS('border-left-color', 'rgb(212, 83, 126)');
-    await expect(caption).toHaveCSS('border-left-width', '3px');
+    const underline = caption.locator('.flip-card__title');
+    await expect(underline).toHaveCSS('border-bottom-color', 'rgb(212, 83, 126)');
+    await expect(underline).toHaveCSS('border-bottom-width', '2px');
   });
 
   test('悬停当前图时其余图灰化', async ({ page }) => {
@@ -228,6 +229,14 @@ test.describe('二期 · 子页整页渐变与面包屑', () => {
 });
 
 test.describe('二期 · justified 图片墙', () => {
+  // 轻微倾斜的是相纸；旋转后的矩形包围盒并非原照片尺寸。
+  function photoRatio(front: import('@playwright/test').Locator) {
+    return front.evaluate(element => {
+      const { width, height } = getComputedStyle(element);
+      return parseFloat(width) / parseFloat(height);
+    });
+  }
+
   test('同一行内图片等高', async ({ page }) => {
     await page.goto('interests/sports/');
     const rows = page.locator('.interests-wall__row');
@@ -237,7 +246,7 @@ test.describe('二期 · justified 图片墙', () => {
       const heights = await rows
         .nth(index)
         .locator('.flip-card__front')
-        .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));
+        .evaluateAll((elements) => elements.map(element => parseFloat(getComputedStyle(element).height)));
       const min = Math.min(...heights);
       const max = Math.max(...heights);
       expect(max - min).toBeLessThanOrEqual(1.5);
@@ -278,8 +287,7 @@ test.describe('二期 · justified 图片墙', () => {
     const expected = [1, 4 / 3, 3 / 2, 16 / 9];
     const fronts = page.locator('.interests-wall .flip-card--sized .flip-card__front');
     for (let index = 0; index < expected.length; index += 1) {
-      const box = await boxOf(fronts.nth(index));
-      const ratio = box.width / box.height;
+      const ratio = await photoRatio(fronts.nth(index));
       expect(Math.abs(ratio - expected[index])).toBeLessThan(0.03);
     }
   });
@@ -290,8 +298,7 @@ test.describe('二期 · justified 图片墙', () => {
     // fixture 后四张：2:3 / 3:4 / 3:1 / (无图卡不进 sized，故只断言前三张)
     const expected = [2 / 3, 3 / 4, 3];
     for (let index = 0; index < expected.length; index += 1) {
-      const box = await boxOf(fronts.nth(index + 4));
-      const ratio = box.width / box.height;
+      const ratio = await photoRatio(fronts.nth(index + 4));
       expect(Math.abs(ratio - expected[index])).toBeLessThan(0.05);
     }
   });

@@ -32,7 +32,8 @@ const richText = /[<`$#*\[\n]/;
 const postcards = categories.map(({data}) => {
   const key = data.slug.slice('interests/'.length);
   const cards = data.cards ?? [];
-  const story = cards.find(card => card.title === picks[key]) ?? cards[0];
+  const story = (data.featuredCardId && cards.find(card => card.id === data.featuredCardId))
+    || cards.find(card => card.title === picks[key]) || cards[0];
   const photo = data.cover ?? story?.image;
   const art = drawings.includes(key) ? key : 'reading';
   const count = cards.length;

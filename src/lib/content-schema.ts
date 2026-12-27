@@ -50,8 +50,10 @@ export function createProjectSchema(image: ImageSchemaFactory) {
 }
 
 export function createInterestsSchema(image: ImageSchemaFactory) {
+  const cardId = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   return createCommonContentSchema(image).extend({
     order: z.number().int().optional(),
+    featuredCardId: cardId.optional(),
     // 一级主页：最多两张可点击大图（点击放大 → 翻面显示介绍）
     // image 可选：未配图时组件渲染 CSS 占位块，便于先搭版式、后续再补图。
     heroImages: z
@@ -68,7 +70,11 @@ export function createInterestsSchema(image: ImageSchemaFactory) {
     cards: z
       .array(
         z.object({
+          id: cardId.optional(),
+          decoration: z.enum(['auto', 'none', 'tape', 'stripe', 'clip', 'ribbon', 'ticket']).optional(),
+          annotation: z.string().trim().optional(),
           image: image().optional(),
+          alt: z.string().trim().optional(),
           title: z.string().trim().min(1),
           subtitle: z.string().trim().optional(),
           body: z.string().trim().min(1),
@@ -79,6 +85,16 @@ export function createInterestsSchema(image: ImageSchemaFactory) {
         }),
       )
       .default([]),
+  }).superRefine(({ cards, featuredCardId }, ctx) => {
+    const ids = new Set<string>();
+    cards.forEach(({ id }, index) => {
+      if (!id) return;
+      if (ids.has(id)) ctx.addIssue({code: 'custom', path: ['cards', index, 'id'], message: '卡片标识重复'});
+      ids.add(id);
+    });
+    if (featuredCardId && !ids.has(featuredCardId)) {
+      ctx.addIssue({code: 'custom', path: ['featuredCardId'], message: '首页代表卡不存在'});
+    }
   });
 }
 

@@ -76,7 +76,19 @@ describe('interests schema', () => {
     expect(parsed.cards).toEqual([]);
   });
 
-  it('接受缺少 image 的 hero 与 card（缺图走 CSS 占位）', () => {
+  it('保留卡片标识、装饰、替代文字和代表卡选择，拒绝错误、重复和悬空引用', () => {
+    const card = { title: '旧书', id: 'old-book', decoration: 'tape', alt: '旧书页', annotation: '午后', body: '内容' };
+    const data = { ...interestsBase, featuredCardId: card.id, cards: [{title:'无标识',body:'兼容'}, card] };
+    const schema = createInterestsSchema(image);
+    expect(schema.parse(data)).toMatchObject(data);
+    expect(() => schema.parse({ ...data, featuredCardId: 'missing' })).toThrow();
+    expect(() => schema.parse({ ...data, cards: [card, card] })).toThrow();
+    for (const changes of [{ id: 'two/parts' }, { decoration: 'url' }, {id: ''}]) {
+      expect(() => schema.parse({ ...interestsBase, cards: [{ ...card, ...changes }] })).toThrow();
+    }
+  });
+
+  it('接受缺少 image 的 hero 与 card（缺图走分类插画）', () => {
     const parsed = createInterestsSchema(image).parse({
       ...interestsBase,
       heroImages: [{ title: '左图', body: '介绍' }],

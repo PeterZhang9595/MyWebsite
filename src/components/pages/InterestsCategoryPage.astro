@@ -10,6 +10,8 @@
  */
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import FlipCard from '../content/FlipCard.astro';
+import BoatPostmark from '../icons/BoatPostmark.astro';
+import PostcardReader from '../content/PostcardReader.astro';
 import { contentSegments } from '../../lib/content-navigation';
 import { sectionPath } from '../../i18n';
 import { contentPath, withBase } from '../../lib/urls';
@@ -43,15 +45,23 @@ const countLabel = lang === 'zh'
  * 构建期算好 justified 布局。
  *
  * 宽高比来源：有图取 ImageMetadata 的真实像素尺寸；
- * 无图卡片没有尺寸信息，用 4:3 兜底参与计算（占位块也按同一比例渲染，视觉自洽）。
+ * 无图卡片使用本地分类插画或阅读插画集，各自按原始尺寸排版。
  */
 const LAYOUT_WIDTH = 1440;
-const LAYOUT_GAP = 18;
+const LAYOUT_GAP = 36;
 const TARGET_HEIGHT = 260;
+const category = item.data.slug.slice('interests/'.length);
+const drawing = ['sports', 'essay', 'music', 'film', 'reading', 'medicine-life'].includes(category)
+  ? category : 'reading';
+const books = lang === 'zh'
+  ? ['重读旧书', '书店的下午', '枕边书', '读不完的书', '摘抄本', '电子书的取舍']
+  : ['Rereading', 'An afternoon in the bookstore', 'Bedside book', 'The unfinished book', 'Commonplace book', 'E-books and paper'];
+const sprites = cards.map(card => !card.image && category === 'reading' ? books.indexOf(card.title) : -1);
 
 const rows = justify(
   cards.map((card, index) => ({
-    ratio: ratioFromSize(card.image?.width, card.image?.height),
+    ratio: card.image ? ratioFromSize(card.image.width, card.image.height)
+      : sprites[index] >= 0 ? 2 : 300 / 152,
     index,
   })),
   LAYOUT_WIDTH,
@@ -59,13 +69,6 @@ const rows = justify(
   TARGET_HEIGHT,
 );
 
-const scriptLabels = JSON.stringify({
-  dialog: lang === 'zh' ? '放大查看' : 'Enlarged view',
-  close: lang === 'zh' ? '关闭' : 'Close',
-  zoomHint: lang === 'zh' ? '再点一次翻开 · Esc 关闭' : 'Click again to flip · Esc to close',
-  closeHint: lang === 'zh' ? '再点一次关闭 · Esc 关闭' : 'Click again to close · Esc to close',
-  scroll: lang === 'zh' ? '说明文字，可上下滚动' : 'Description, scrollable',
-});
 ---
 
 <ContentLayout
@@ -80,7 +83,12 @@ const scriptLabels = JSON.stringify({
   plainPath
   wide
 >
-  <div class="interests-category" data-interests-root data-labels={scriptLabels}>
+  <header class="interests-heading" slot="heading">
+    <h1>{title}</h1>
+    <span>{description}</span>
+    <BoatPostmark />
+  </header>
+  <div class="interests-category" data-interests-root data-category={category}>
     <div class="interests-gradient" aria-hidden="true"></div>
     <div class="interests-category__body">
       {count > 0 ? (
@@ -88,12 +96,17 @@ const scriptLabels = JSON.stringify({
           <p class="interests-category__count">{countLabel}</p>
           <div class="interests-wall" data-justified-wall>
             {rows.map((row) => (
-              <div class="interests-wall__row" style={`--row-h: ${row.height.toFixed(2)}px;`}>
+              <div class:list={['interests-wall__row', {'is-partial': !row.stretched}]}>
                 {row.items.map((slot) => {
                   const card = cards[slot.index];
                   return (
                     <FlipCard
                       {lang}
+                      index={slot.index}
+                      {drawing}
+                      sprite={sprites[slot.index]}
+                      decoration={card.decoration}
+                      annotation={card.annotation}
                       image={card.image}
                       title={card.title}
                       subtitle={card.subtitle}
@@ -101,7 +114,6 @@ const scriptLabels = JSON.stringify({
                       alt={card.alt}
                       frame={card.frame ?? frameFor(slot.index)}
                       ratio={slot.ratio}
-                      width={slot.width}
                     />
                   );
                 })}
@@ -114,6 +126,7 @@ const scriptLabels = JSON.stringify({
       )}
     </div>
   </div>
+  <PostcardReader {lang} category={title} />
 </ContentLayout>
 
 <script is:inline src={withBase('/scripts/interests.js')}></script>

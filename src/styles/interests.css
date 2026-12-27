@@ -1,60 +1,4 @@
-/* Interests 板块样式：子页 justified 图片墙。
-   全部零依赖纯 CSS；颜色由卡片上的 --frame 变量派生。
-
-   子页重要约束：
-   - 整页渐变用 position:fixed + z-index:-1，铺满视口且不参与内容层叠；
-   - 面包屑去黄底 / 去边框由 main[data-plain-path] 命中（见文件末尾）。 */
-
-/* ---------- 通用翻面卡 ---------- */
-.flip-card {
-  position: relative; display: block; width: 100%; padding: 0; border: 0; margin: 0;
-  background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer;
-}
-.flip-card__front {
-  position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4;
-  border-radius: .6rem; background: color-mix(in srgb, var(--frame) 8%, var(--surface));
-}
-/* justified 图片墙：图片区尺寸由算法给出的 width/height 固定，宽高比即原始比例 */
-.flip-card--sized { display: flex; flex-direction: column; }
-.flip-card--sized .flip-card__front {
-  flex: 0 0 auto; aspect-ratio: auto;
-  /* 图片区高度由算法给出的 height 决定；宽度走 100%（等于整卡宽度） */
-  height: auto;
-  position: relative;
-  aspect-ratio: var(--ratio);
-}
-.flip-card--sized .flip-card__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.flip-card__placeholder {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  background:
-    radial-gradient(120% 100% at 20% 10%, color-mix(in srgb, var(--frame) 46%, transparent) 0%, transparent 60%),
-    radial-gradient(110% 110% at 90% 90%, color-mix(in srgb, var(--frame) 32%, transparent) 0%, transparent 62%),
-    linear-gradient(160deg, color-mix(in srgb, var(--frame) 14%, var(--bg)) 0%, color-mix(in srgb, var(--frame) 5%, var(--bg)) 100%);
-}
-.flip-card__placeholder-mark {
-  font-family: var(--ui); font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 500;
-  color: color-mix(in srgb, var(--frame) 70%, var(--text)); opacity: .5; user-select: none;
-}
-.flip-card__caption { display: flex; flex-direction: column; gap: .1rem; padding: .6rem .2rem 0; }
-.flip-card__title { color: var(--heading); font-size: 1rem; line-height: 1.35; }
-.flip-card__subtitle { color: var(--muted); font-size: .82rem; font-family: var(--ui); }
-
-/* ---------- 子页图片墙（justified） ---------- */
-.interests-wall { display: flex; flex-direction: column; gap: clamp(.9rem, 1.8vw, 1.5rem); }
-.interests-wall__row { display: flex; align-items: flex-start; gap: clamp(.6rem, 1.2vw, 1.15rem); }
-
-/* 墙上的卡：图片 + 图注，无粗框；帧色转为图注左侧色条 */
-.interests-wall .flip-card { background: transparent; }
-.interests-wall .flip-card__caption {
-  margin-top: .5rem; padding-left: .55rem;
-  border-left: 3px solid var(--frame);
-}
-.interests-wall .flip-card__front { border-radius: .5rem; }
-/* 聚焦导视：hover 当前图轻微抬起，其余轻微灰化（大图上不做重度滤镜） */
-.interests-wall:hover .flip-card:not(:hover) { filter: grayscale(.5) brightness(.94); }
-.interests-wall .flip-card:hover { transform: translateY(-3px); }
-.interests-wall .flip-card:hover .flip-card__front { box-shadow: 0 8px 22px color-mix(in srgb, var(--frame) 20%, transparent); }
-.flip-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@import './postcard-reader.css';
 
 /* ---------- 子页：整页渐变 ---------- */
 /* 容器只作语义锚点：不再有圆角/内边距/裁切，否则 fixed 渐变会被剪掉 */
@@ -78,77 +22,138 @@
 .interests-category__count { color: var(--muted); font-family: var(--ui); font-size: .85rem; margin: 0 0 1rem; }
 .interests-category__empty { color: var(--muted); }
 
-/* ---------- 放大浮层（三段式交互） ---------- */
-.interests-overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 2vmin; }
-.interests-overlay[hidden] { display: none; }
-.interests-overlay__scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); }
-.interests-overlay__stage { position: relative; width: 80vw; height: 80vh; perspective: 1600px; }
-.interests-overlay__inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
-.interests-overlay[data-state='flipped'] .interests-overlay__inner { transform: rotateY(180deg); }
-.interests-overlay__face { position: absolute; inset: 0; border-radius: 1rem; overflow: hidden; backface-visibility: hidden; }
-.interests-overlay__front { background: var(--surface); border: 1px solid var(--divider); display: grid; place-items: center; }
-.interests-overlay__front-media { position: absolute; inset: 0; display: grid; place-items: center; }
-.interests-overlay__front-media img { width: 100%; height: 100%; object-fit: contain; }
-
-/* 背面：一个可上下滚动的「小页面」。
-   外层只负责边框与圆角，滚动交给内层 —— 内层必须 min-height:0 才滚得动。 */
-.interests-overlay__back {
-  transform: rotateY(180deg); background: var(--surface); border: 1px solid var(--divider);
-  display: flex; flex-direction: column; overflow: hidden;
+/* 纸边固定，图片的可分配宽度以原始比例为权重。 */
+.interests-category, .interests-heading, .interests-overlay {
+  --post-ink: light-dark(#194e73, #add3ed);
+  --post-pen: KaiTi, "Kaiti SC", STKaiti, var(--reading);
+  --post-paper: light-dark(#fffcf5, #312f2a);
 }
-.interests-overlay__back-scroll {
-  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
-  scrollbar-width: thin;
+.interests-heading {
+  display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.65rem);
+  margin-bottom: .5rem; overflow-wrap: anywhere;
 }
-.interests-overlay__back-scroll::-webkit-scrollbar { width: 8px; }
-.interests-overlay__back-scroll::-webkit-scrollbar-thumb { background: var(--divider); border-radius: 4px; }
-.interests-overlay__doc { max-width: 68ch; margin: 0 auto; }
-.interests-overlay__back-title { color: var(--heading); font-size: clamp(1.3rem, 2.6vw, 2rem); margin: 0 0 1.25rem; line-height: 1.25; }
-.interests-overlay__back-body { color: var(--text); font-size: clamp(.95rem, 1.4vw, 1.1rem); line-height: 1.85; margin: 0; }
-/* 背面正文现在由构建期编译的 HTML 承载（`[data-body]` 的直接子节点），
-   块级元素不再只有段落，所以间距改为通用流式规则：
-   相邻块之间留白，首块不留上边距。原来那条
-   `.interests-overlay__back-body + .interests-overlay__back-body` 被它完全覆盖。 */
-.interests-overlay__back-scroll [data-body] > * + * { margin-top: 1.1rem; }
-.interests-overlay__back-scroll [data-body] > :first-child { margin-top: 0; }
-/* 背面窄栏（68ch）里的富内容：图片收窄、公式横向可滚、围栏代码块只求不破版。
-   KaTeX 样式由 prose.css 引入，而本页经 ContentLayout 渲染，故天然可用。 */
-.interests-overlay__back-scroll img { max-width: 100%; height: auto; }
-.interests-overlay__back-scroll .katex-display { overflow-x: auto; overflow-y: hidden; padding: .5rem 0; scrollbar-width: thin; }
-.interests-overlay__back-scroll .katex-display::-webkit-scrollbar { height: 6px; }
-.interests-overlay__back-scroll .katex-display::-webkit-scrollbar-thumb { background: var(--divider); border-radius: 3px; }
-/* 设计上不美化背面代码块（窄栏体验差），但必须不把浮层撑宽。
-   卡片背面编译时关掉了 Shiki（见 src/lib/card-body.ts），所以这里没有语言高亮。 */
-.interests-overlay__back-scroll pre { max-width: 100%; overflow-x: auto; margin: 0; padding: .7rem .85rem; border: 1px solid var(--divider); border-radius: .45rem; background: var(--bg); }
-.interests-overlay__back-scroll pre code { font-family: var(--mono); font-size: .9em; }
-.interests-overlay__back-scroll ul, .interests-overlay__back-scroll ol { padding-left: 1.3rem; }
-
-.interests-overlay__hint { position: absolute; left: 50%; bottom: 2.5vh; transform: translateX(-50%); color: var(--muted); font-family: var(--ui); font-size: .8rem; z-index: 2; }
-.interests-overlay__close { position: absolute; top: 2.5vh; right: 2.5vw; z-index: 2; padding: .45rem .9rem; border: 1px solid var(--divider); border-radius: 999px; background: var(--surface); color: var(--heading); font: .85rem var(--ui); cursor: pointer; }
-
-/* 图片墙在粗指针下不依赖 hover */
-@media (pointer: coarse) {
-  .interests-wall:hover .flip-card:not(:hover) { filter: none; }
-  .interests-wall .flip-card:hover { transform: none; }
+.interests-heading h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.25; margin: 0; color: var(--heading); }
+.interests-heading span {
+  font: clamp(1.1rem, 1.55vw, 1.35rem)/1.55 var(--post-pen);
+  color: var(--post-ink); position: relative;
+}
+.interests-heading span::after {
+  content: ""; display: block; border-top: 2px solid;
+  width: 3.4em; max-width: 28%; transform: rotate(-5deg); border-radius: 50%;
+  position: absolute; right: .4em; box-shadow: -.25em -.2em currentColor;
+}
+.interests-heading .postmark {
+  margin-left: auto; width: 13%; max-width: 138px;
+  height: auto; flex: none; transform: rotate(-9deg); color: var(--post-ink);
+}
+.interests-category__count { margin-bottom: clamp(2.75rem, 4vw, 4rem); color: var(--post-ink); }
+.interests-wall { display: flex; flex-direction: column; gap: clamp(3rem, 5vw, 5.4rem); }
+.interests-wall__row { display: flex; gap: clamp(1.6rem, 3vw, 3.25rem); align-items: start; }
+.flip-card {
+  --rim: clamp(.4rem, .65vw, .7rem);
+  position: relative; flex: var(--ratio) 1 0px; min-width: 0; padding: 0 var(--rim);
+  border: 0; background: transparent; text-align: left; color: var(--heading);
+  cursor: pointer; font: inherit;
+}
+.interests-wall__row.is-partial .flip-card { max-width: calc(var(--ratio) * min(14vw, 260px) + 2 * var(--rim)); }
+.flip-card__sheet {
+  display: block; position: relative; margin: 0 calc(-1 * var(--rim)); padding: var(--rim);
+  border-radius: 3px; transform: rotate(var(--tilt));
+  background: var(--post-paper); box-shadow: inset 0 0 0 1px #604c3220, 0 2px 4px #341c1720, 0 6px 15px #43302420;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.flip-card__front { display: block; position: relative; aspect-ratio: var(--ratio); }
+.flip-card__front > * {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 2px;
+}
+.flip-card__book { display: block; background-size: 300% 200%; aspect-ratio: 2; }
+.flip-card__caption {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+  gap: .23rem .35rem; padding: .63rem .25rem .15rem; overflow-wrap: anywhere;
+}
+.flip-card__title {
+  font: 600 clamp(1.12rem, 1.75vw, 1.65rem)/1.32 var(--post-pen);
+  justify-self: start; border-bottom: 2px solid var(--frame);
+}
+.flip-card__subtitle { grid-column: 1/-1; color: var(--muted); font: .88rem/1.45 var(--ui); }
+.flip-card__annotation {
+  position: absolute; right: 6%; bottom: 98%; padding: .12rem .65rem;
+  max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 1rem/1.5 var(--post-pen); color: var(--post-ink); transform: rotate(-4deg);
+  background-color: var(--post-paper);
+  background-image: linear-gradient(#7894bb28 1px,transparent 1px), linear-gradient(90deg,#7894bb28 1px,transparent 1px);
+  background-size: 9px 9px; box-shadow: 0 2px 4px #453b2d24;
+}
+.flip-card:focus-visible { z-index: 1; }
+.flip-card:focus-visible .flip-card__sheet { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (hover: hover) {
+  .interests-wall:hover .flip-card:not(:hover) { filter: grayscale(.25) brightness(.97); }
+  .flip-card:hover .flip-card__sheet, .flip-card:focus-visible .flip-card__sheet {
+    transform: translateY(-4px); box-shadow: 0 6px 18px #472e2630;
+  }
 }
 
-@media (max-width: 720px) {
-  .interests-overlay__stage { width: 92vw; height: 84vh; }
+.post-decoration { position: absolute; pointer-events: none; z-index: 1; }
+.post-decoration:is([data-decoration=tape], [data-decoration=stripe]) {
+  width: min(32%, 112px); aspect-ratio: 4; left: -4%; top: -.45rem;
+  transform: rotate(-14deg); background-color: #fff3e2de;
+  background-image: repeating-linear-gradient(0deg,#c73f5261 0 4px,transparent 4px 8px),
+    repeating-linear-gradient(90deg,#c73f5261 0 4px,transparent 4px 8px);
+  box-shadow: 0 1px 2px #442e2625;
 }
-@media (max-width: 560px) {
-  .interests-wall__row { flex-wrap: wrap; }
+.post-decoration[data-decoration=stripe] {
+  left: 35%; transform: rotate(5deg); background: #e8f0f8dc repeating-linear-gradient(-50deg,#4968a999 0 5px,transparent 5px 11px);
 }
+.post-decoration[data-decoration=clip] {
+  right: 8%; top: -1.1rem; width: min(7.5%, 23px); aspect-ratio: 1/3.1;
+  border: 2px solid #bc873b; box-shadow: 1px 1px 2px #3827197d,inset 1px 0 1px #ffdb8b;
+  border-radius: 2em; transform: rotate(12deg);
+}
+.post-decoration[data-decoration=clip]::after {
+  content: ""; position: absolute; inset: 18% 16% -1px;
+  border-left: 2px solid #ffda88; border-radius: 3px;
+}
+.post-decoration[data-decoration=ribbon] {
+  background: linear-gradient(90deg,#992b22,#e55539,#a02b22);
+  width: min(9%, 30px); height: min(20%, 40px); left: 9%; top: 99%;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 73%,0 100%);
+}
+.post-decoration[data-decoration=ticket] {
+  background: #f1d9b1 repeating-linear-gradient(#ae7558 0 1px,transparent 1px 9px);
+  width: min(8%, 22px); height: 38%; right: min(-1px, -5%); bottom: 8%;
+  transform: rotate(4deg); border-right: 3px dotted #976640;
+}
+.letter-static { overflow-wrap: anywhere; }
+.letter-static img { max-width: 100%; }
 
+@media (max-width: 850px) {
+  .interests-heading { flex-wrap: wrap; gap: .5rem; }
+  .interests-heading h1 { max-width: 78%; }
+  .interests-heading .postmark { width: 18%; }
+  .interests-heading span { order: 2; width: fit-content; max-width: 100%; margin-right: auto; }
+  .interests-category__count { margin: .85rem 0 2.8rem; font-size: .8rem; }
+  .interests-wall { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3rem 6%; }
+  .interests-wall__row { display: contents; }
+  .interests-wall__row.is-partial .flip-card { max-width: none; }
+  .flip-card { align-self: start; --rim: .34rem; }
+  .flip-card__sheet { transform: rotate(calc(.55 * var(--tilt))); }
+  .flip-card[data-wide] { grid-column: 1/-1; }
+  .flip-card__front { max-height: 62svh; }
+  .flip-card__caption { padding: .36rem .08rem .1rem; }
+  .flip-card__title { font-size: 1rem; }
+  .flip-card__subtitle { font-size: .78rem; }
+  .flip-card__annotation { font-size: .82rem; }
+  .post-decoration[data-decoration=ribbon] { max-height: 20px; }
+  .post-decoration[data-decoration=clip] { top: -.62rem; }
+}
+@media (max-width: 450px) {
+  .interests-heading span { order: 2; }
+  .flip-card__caption svg { width: 14px; }
+  .flip-card__title { font-size: .96rem; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .interests-wall .flip-card { transition: none; }
-  .interests-wall .flip-card:hover { transform: none; }
-  .interests-overlay__inner { transition: none; }
+  .flip-card__sheet { transition: none; }
+  .flip-card:hover .flip-card__sheet { transform: none; }
 }
 
-/* ---------- 子页面包屑：去高亮底 + 去边框 ---------- */
-/* TerminalPath 由 ContentLayout 渲染，不在 .interests-category 内，
-   因此靠 main[data-plain-path]（由 ContentLayout 的 plainPath prop 输出）来命中。 */
-main[data-plain-path] .terminal-path__line {
-  background: none; border: 0; border-radius: 0; padding: 0;
-}
+main[data-plain-path] .terminal-path__line { background: none; border: 0; border-radius: 0; }
