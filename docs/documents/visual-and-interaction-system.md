@@ -88,11 +88,11 @@ serif
 grid-template-columns: minmax(0, 1.72fr) minmax(320px, 1fr);
 ```
 
-左栏最大宽度 `720px`；右栏在桌面 sticky，并使用 `padding-top: clamp(7rem, 14vh, 10rem)` 与右上工具栏拉开距离。右栏内的插画最小高度为 `64vh`。
+左栏最大宽度 `720px`；右栏在桌面 sticky，并使用 `padding-top: calc(clamp(7rem, 14vh, 10rem) - 3rem)` 与右上工具栏拉开距离。插画宽度为 `min(100%, 52svh)`，保持原比例。
 
 断点：
 
-- `880px`：主页改为单栏，右侧媒体回到文档流，右栏顶部间距降为 `2.5rem`，插画最小高度改为 `320px`；
+- `880px`：主页改为单栏，右侧媒体回到文档流，右栏顶部间距降为 `2.5rem`，插画宽度为 `min(100%, 28rem)`；
 - `560px`：增加顶部空间容纳工具栏，Recent Focus/Tips 和栏目入口改为单列。
 
 内容页正文容器最大宽度 `760px`，正文行宽最大 `72ch`。代码和表格只在自身内部横向滚动，不能让整页产生横向滚动。
@@ -182,7 +182,7 @@ interface Props {
 }
 ```
 
-当前没有正式媒体，显示克制占位。存在视频时，只为桌面宽度、精细指针且未请求 reduced motion 的用户提供 source；悬停约 200ms 后播放，移出暂停并复位。播放错误不会移除 poster。
+首页使用 LastTrain.astro，将 src/assets/home 的黑金、灰阶留红两幅透明图转为 WebP。film-reveal.js 控制局部褪色、停留扩散和移出复原，last-train-layers.js 提供三层视差遮罩和颗粒，换构图须同步调整遮罩。支持轻触、回车、空格和 Esc。减弱动效时仅主动切换，脚本或灰阶资源不可用时保留黑金图。原 IllustrationMedia 作为可选视频接口保留。存在视频时，只为桌面宽度、精细指针且未请求 reduced motion 的用户提供 source；悬停约 200ms 后播放，移出暂停并复位。播放错误不会移除 poster。
 
 正式封面优先放在 `src/assets/`；需要稳定 URL 的视频放在 `public/media/illustration/`。不得使用未授权素材。
 

@@ -1,0 +1,47 @@
+---
+import { getImage } from 'astro:assets';
+import type { Lang } from '../../lib/types';
+import gold from '../../assets/home/last-train-gold.png';
+import silver from '../../assets/home/last-train-silver.png';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const [poster, alternate] = await Promise.all(
+  [gold, silver].map(src => getImage({ src, format: 'webp', quality: 92 }))
+);
+const alt = lang === 'zh' ? '雨夜列车上的斯派克，枪口伸出画框' : 'Spike on a rainy night train, his pistol reaching beyond the frame';
+const action = lang === 'zh' ? '切换黑金与灰阶留红配色' : 'Toggle between gold and selective red coloring';
+---
+<film-reveal data-silver={alternate.src} data-label={`${alt} · ${action}`} data-pagefind-ignore>
+  <img src={poster.src} width={gold.width} height={gold.height} alt={alt} draggable="false" decoding="async" />
+</film-reveal>
+<script>
+  import './film-reveal.js';
+</script>
+<style>
+  film-reveal {
+    display: block;
+    position: relative;
+    margin-inline: auto;
+    width: min(100%, 52svh);
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  film-reveal img { display: block; width: 100%; height: auto; }
+  film-reveal.film-ready { cursor: crosshair; }
+  film-reveal.film-ready img { visibility: hidden; }
+  film-reveal:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+  film-reveal :global(canvas) {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% * 1170 / 1122);
+    height: 100%;
+    pointer-events: none;
+  }
+  @media (max-width: 880px) {
+    film-reveal { width: min(100%, 28rem); }
+  }
+</style>

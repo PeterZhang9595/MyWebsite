@@ -22,7 +22,7 @@ button, a { transition: color .18s ease, background-color .18s ease, opacity .18
 .utility-toolbar a:hover, .utility-toolbar button:hover { background: var(--surface); color: var(--heading); }
 .home-grid { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(320px, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
 .home-main { min-width: 0; max-width: 720px; }
-.home-aside { position: sticky; top: 3rem; min-width: 0; padding-top: clamp(7rem, 14vh, 10rem); }
+.home-aside { position: sticky; top: 3rem; min-width: 0; padding-top: calc(clamp(7rem, 14vh, 10rem) - 3rem); }
 .profile { text-align: center; margin-bottom: 2.5rem; }
 .profile img { width: clamp(112px, 14vw, 152px); height: clamp(112px, 14vw, 152px); object-fit: cover; border-radius: 50%; border: 1px solid var(--divider); padding: 5px; }
 .profile h1 { color: var(--heading); margin: 1rem 0 .45rem; font-size: clamp(1.75rem, 3.4vw, 2.35rem); line-height: 1.15; }
