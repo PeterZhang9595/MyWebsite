@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import avatar from '../assets/profile/avatar.jpg';
 import UtilityToolbar from '../components/ui/UtilityToolbar.astro';
 import { htmlLang } from '../i18n';
 import { canonicalUrl } from '../lib/urls';
@@ -9,6 +11,7 @@ import SearchDialog from '../components/search/SearchDialog.astro';
 interface Props { lang: Lang; title?: string; description?: string; languageHref: string; canonicalPath?: string; alternates?: {hreflang:string;href:string}[]; article?: boolean; dates?: {publishedAt:Date;updatedAt:Date}|null }
 const { lang, title = siteConfig.name, description = siteConfig.description[lang], languageHref, canonicalPath = lang === 'zh' ? '/' : '/en/', alternates = [], article = false, dates = null } = Astro.props;
 const canonical = canonicalUrl(canonicalPath);
+const favicon = await getImage({ src: avatar, width: 48, height: 48, format: 'png' });
 const jsonLd = article ? { '@context':'https://schema.org','@type':'Article',headline:title,url:canonical,author:{'@type':'Person',name:siteConfig.name},...(dates?{datePublished:dates.publishedAt.toISOString(),dateModified:dates.updatedAt.toISOString()}:{}) } : { '@context':'https://schema.org','@type':'Person',name:siteConfig.name,url:canonical,sameAs:[siteConfig.githubUrl] };
 ---
 <!doctype html>
@@ -18,6 +21,7 @@ const jsonLd = article ? { '@context':'https://schema.org','@type':'Article',hea
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="48x48" href={favicon.src} />
     {alternates.map((alternate)=><link rel="alternate" hreflang={alternate.hreflang} href={alternate.href}/>)}
     <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content={article?'article':'website'}/><meta property="og:image" content={canonicalUrl('/social/default.png')}/>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<','\\u003c')}></script>

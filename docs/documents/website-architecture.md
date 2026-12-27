@@ -197,3 +197,7 @@ pnpm run test:all
 - 当前 Windows 主机的 Playwright Firefox 启动会返回 `spawn UNKNOWN`；Chromium 和 WebKit 已通过，CI 的 Ubuntu 环境仍可继续覆盖 Chromium；
 - 首页通过 PersonalMedia 组合随机句子和 LastTrain 交互插画，视频外壳独立保留；
 - 首页 Bio、Tips、Recent Focus、随机句子和栏目说明仍包含已明确标注的助手临时排版文字，替换方式见[内容创作指南](content-authoring.md)。
+
+## 浏览器标签页图标
+
+共享布局 `src/layouts/BaseLayout.astro` 通过 Astro 的 `getImage` 将首页头像 `src/assets/profile/avatar.jpg` 生成为 48×48 PNG，并用生成的含站点子路径的地址声明 `rel="icon"`。更换头像后重新构建即可同步图标。
