@@ -30,6 +30,7 @@
   var overlay = null;
   var overlayState = 'closed';
   var activeSource = null;
+  var background = [];
 
   function buildOverlay() {
     if (overlay) return overlay;
@@ -45,7 +46,7 @@
       '<button type="button" class="interests-overlay__close" data-close>' + labels.close + '</button>' +
       '<div class="interests-overlay__stage">' +
       '  <div class="interests-overlay__inner">' +
-      '    <div class="interests-overlay__face interests-overlay__front">' +
+      '    <div class="interests-overlay__face interests-overlay__front" role="button" tabindex="0">' +
       '      <div class="interests-overlay__front-media" data-media></div>' +
       '    </div>' +
       '    <div class="interests-overlay__face interests-overlay__back">' +
@@ -61,6 +62,28 @@
       '<p class="interests-overlay__hint" data-hint></p>';
     document.body.appendChild(overlay);
 
+    var front = overlay.querySelector('.interests-overlay__front');
+    front.setAttribute('aria-label', labels.zoomHint);
+    front.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        flip();
+      }
+    });
+    overlay.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      var stops = overlay.querySelectorAll('button, [tabindex="0"]:not([inert]), a[href]');
+      var first = stops[0];
+      var last = overlayState === 'zoomed' ? front : stops[stops.length - 1];
+      if (event.shiftKey && event.target === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && event.target === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
     overlay.addEventListener('click', function (event) {
       if (event.target.closest('[data-close]')) {
         close();
@@ -68,7 +91,7 @@
       }
       if (overlayState === 'zoomed') {
         flip();
-      } else if (overlayState === 'flipped') {
+      } else if (overlayState === 'flipped' && !event.target.closest('a[href]')) {
         close();
       }
     });
@@ -152,6 +175,12 @@
       scrollRegion.scrollTop = 0;
     }
     overlay.hidden = false;
+    overlay.querySelector('.interests-overlay__front').inert = false;
+    overlay.querySelector('.interests-overlay__back').inert = true;
+    background = Array.from(document.body.children).filter(function (node) {
+      return node !== overlay && !node.inert && node.tagName !== 'SCRIPT';
+    });
+    background.forEach(function (node) { node.inert = true; });
     overlay.dataset.state = 'zoomed';
     overlayState = 'zoomed';
     activeSource = source;
@@ -164,6 +193,9 @@
     if (!overlay) return;
     overlay.dataset.state = 'flipped';
     overlayState = 'flipped';
+    overlay.querySelector('.interests-overlay__front').inert = true;
+    overlay.querySelector('.interests-overlay__back').inert = false;
+    overlay.querySelector('.interests-overlay__back-scroll').focus({ preventScroll: true });
     setHint(labels.closeHint);
   }
 
@@ -172,6 +204,8 @@
     overlay.dataset.state = 'closed';
     overlay.hidden = true;
     overlayState = 'closed';
+    background.forEach(function (node) { node.inert = false; });
+    background = [];
     if (activeSource) {
       var target = activeSource;
       activeSource = null;

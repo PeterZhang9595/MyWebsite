@@ -2,7 +2,7 @@
 
 ## 文档状态
 
-- 最近验收日期为 2026-12-26，涉及项目展台、兴趣明信片和笔记提示块。
+- 最近验收日期为 2026-12-27，涉及[语言切换、404 元数据及交互修复](../records/2026-12-27-site-studio-check.md)。
 - 适用部署：GitHub Pages 项目站点 `/MyWebsite/`
 - 相关设计：[网站基础版本设计](../design/2026-09-03-website-setup.md)
 - 实现记录：[网站基础版本记录](../records/2026-09-03-website-setup.md)
@@ -117,6 +117,8 @@ Notes 和 Projects 支持多层目录。Tips 详情使用单层路由。兴趣�
 2. 内容存在相同 `translationKey` 时切换到对应详情；
 3. 没有译文时回退到目标语言的同栏目首页；
 4. 只有真实译文才生成 `hreflang`，栏目回退不会伪装成译文。
+
+兴趣分类页由 `InterestsCategoryPage.astro` 按上述规则查找译文，并生成双向语言链接。双语 404 页单独指定 `/404.html`，canonical 和 Open Graph 地址都指向站点下的错误页。
 
 当前没有运行时 AI 翻译。译文由用户分别维护。
 

@@ -12,10 +12,11 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
 import FlipCard from '../content/FlipCard.astro';
 import { contentSegments } from '../../lib/content-navigation';
 import { sectionPath } from '../../i18n';
-import { withBase } from '../../lib/urls';
+import { contentPath, withBase } from '../../lib/urls';
+import { buildAlternates } from '../../lib/seo';
 import { frameFor } from '../../lib/interests-frames';
 import { justify, ratioFromSize } from '../../lib/justified';
-import type { ContentItem } from '../../lib/content-repository';
+import { findTranslatedItem, type ContentItem } from '../../lib/content-repository';
 import type { Lang } from '../../lib/types';
 import '../../styles/interests.css';
 
@@ -25,6 +26,12 @@ const { lang, item } = Astro.props;
 const title = item.data.title;
 const description = item.data.description;
 const other = lang === 'zh' ? 'en' : 'zh';
+const translation = await findTranslatedItem(item, 'interests', other);
+const canonicalPath = contentPath(lang, item.data.slug);
+const languageHref = translation ? contentPath(other, translation.data.slug) : sectionPath(other, 'interests');
+const alternates = translation
+  ? buildAlternates(lang === 'zh' ? canonicalPath : languageHref, lang === 'en' ? canonicalPath : languageHref)
+  : [];
 const segments = contentSegments(lang, 'interests', item.data.slug, title);
 const cards = item.data.cards ?? [];
 const count = cards.length;
@@ -65,8 +72,9 @@ const scriptLabels = JSON.stringify({
   {lang}
   {title}
   {description}
-  languageHref={sectionPath(other, 'interests')}
-  canonicalPath={`${sectionPath(lang, 'interests')}${item.data.slug.slice('interests/'.length)}/`}
+  {languageHref}
+  {canonicalPath}
+  {alternates}
   segments={segments}
   parentHref={withBase(sectionPath(lang, 'interests'))}
   plainPath
@@ -85,6 +93,7 @@ const scriptLabels = JSON.stringify({
                   const card = cards[slot.index];
                   return (
                     <FlipCard
+                      {lang}
                       image={card.image}
                       title={card.title}
                       subtitle={card.subtitle}

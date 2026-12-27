@@ -9,7 +9,10 @@ const quotes = loadQuotes();
 <script is:inline>
   document.querySelectorAll('.quote[data-quotes]').forEach((root) => {
     const quotes = JSON.parse(root.getAttribute('data-quotes') || '[]'); if (!quotes.length) return;
-    const block = root.querySelector('blockquote'); let index = Math.max(0, quotes.findIndex((q) => q.id === sessionStorage.getItem('currentQuoteId')));
+    const block = root.querySelector('blockquote');
+    let saved;
+    try { saved = sessionStorage.getItem('currentQuoteId'); } catch {}
+    let index = Math.max(0, quotes.findIndex((q) => q.id === saved));
     const show = () => { const q=quotes[index]; block.textContent=`“${q.text}”`; block.lang=q.lang; try{sessionStorage.setItem('currentQuoteId',q.id)}catch{} };
     show(); root.querySelector('[data-next-quote]')?.addEventListener('click',()=>{index=(index+1)%quotes.length;show()});
   });

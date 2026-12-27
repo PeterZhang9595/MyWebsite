@@ -11,13 +11,88 @@ const { lang } = Astro.props as { lang: Lang };
 </dialog>
 <script is:inline>
   (() => {
-    const dialog = document.querySelector('[data-search-dialog]'); if (!dialog) return;
-    const input = dialog.querySelector('[data-search-input]'); const results = dialog.querySelector('[data-search-results]'); let api; let apiPromise; let trigger;
-    const message=(value)=>`<p>${value}</p>`; const loadApi=()=>apiPromise??=(async()=>{try{api=await import(dialog.dataset.module);await api.init();return api}catch(error){console.error('Pagefind init failed',error);results.innerHTML=message(dialog.dataset.unavailable);return null}})(); const open = (button) => { trigger=button; dialog.showModal(); input.focus();void loadApi(); };
-    document.querySelectorAll('[data-search-trigger]').forEach((button)=>button.addEventListener('click',()=>open(button)));
-    dialog.querySelector('[data-search-close]').addEventListener('click',()=>dialog.close());
-    dialog.addEventListener('close',()=>trigger?.focus());
-    document.addEventListener('keydown',(event)=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();open(document.activeElement)}else if(event.key==='Escape'&&dialog.open){dialog.close()}});
-    input.addEventListener('input',async()=>{const query=input.value.trim();if(!query){results.innerHTML=message(dialog.dataset.empty);return}const loaded=await loadApi();if(!loaded||input.value.trim()!==query)return;const search=await loaded.search(query,{filters:{lang:dialog.dataset.lang}});const data=await Promise.all(search.results.slice(0,8).map((r)=>r.data()));results.innerHTML=data.length?`<ul>${data.map((item)=>`<li><a href="${item.url}"><strong>${item.meta.title||item.url}</strong><span>${item.excerpt||''}</span></a></li>`).join('')}</ul>`:message(dialog.dataset.none)});
+    const dialog = document.querySelector('[data-search-dialog]');
+    if (!dialog) return;
+    const input = dialog.querySelector('[data-search-input]');
+    const results = dialog.querySelector('[data-search-results]');
+    let apiPromise, trigger;
+    let request = 0;
+
+    function message(text) {
+      const p = document.createElement('p');
+      p.textContent = text;
+      results.replaceChildren(p);
+    }
+    function loadApi() {
+      return apiPromise ??= import(dialog.dataset.module).then(async api => {
+        await api.init();
+        return api;
+      }).catch(error => {
+        apiPromise = undefined;
+        throw error;
+      });
+    }
+    function render(items) {
+      if (!items.length) return message(dialog.dataset.none);
+      const list = document.createElement('ul');
+      for (const item of items) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        const title = document.createElement('strong');
+        const excerpt = document.createElement('span');
+        link.href = item.url;
+        title.textContent = item.meta.title || item.url;
+        // Pagefind 的摘要包含用于高亮命中词的 <mark>。
+        excerpt.innerHTML = item.excerpt || '';
+        link.append(title, excerpt);
+        li.append(link);
+        list.append(li);
+      }
+      results.replaceChildren(list);
+    }
+    async function update() {
+      const current = ++request;
+      const query = input.value.trim();
+      if (!query) return message(dialog.dataset.empty);
+      try {
+        const api = await loadApi();
+        if (current !== request) return;
+        const found = await api.search(query, {filters:{lang:dialog.dataset.lang}});
+        if (current !== request) return;
+        const items = await Promise.all(found.results.slice(0, 8).map(result => result.data()));
+        if (current === request) render(items);
+      } catch {
+        if (current === request) message(dialog.dataset.unavailable);
+      }
+    }
+    function open(button) {
+      if (!dialog.open) {
+        trigger = button;
+        dialog.showModal();
+        if (input.value.trim()) void update();
+        else {
+          const current = ++request;
+          message(dialog.dataset.empty);
+          loadApi().catch(() => {
+            if (current === request) message(dialog.dataset.unavailable);
+          });
+        }
+      }
+      input.focus();
+    }
+    document.querySelectorAll('[data-search-trigger]').forEach(button =>
+      button.addEventListener('click', () => open(button)));
+    dialog.querySelector('[data-search-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      request++;
+      trigger?.focus();
+    });
+    document.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !dialog.inert) {
+        event.preventDefault();
+        open(document.activeElement);
+      } else if (event.key === 'Escape' && dialog.open) dialog.close();
+    });
+    input.addEventListener('input', update);
   })();
 </script>

@@ -19,9 +19,11 @@
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import type { Lang } from '../../lib/types';
 import { renderCardBody } from '../../lib/card-body';
 
 interface Props {
+  lang: Lang;
   image?: ImageMetadata;
   title: string;
   subtitle?: string;
@@ -36,7 +38,7 @@ interface Props {
 }
 
 const {
-  image, title, subtitle, body, frame, alt,
+  lang, image, title, subtitle, body, frame, alt,
   ratio, width,
 } = Astro.props;
 const imageAlt = alt ?? title;
@@ -62,7 +64,7 @@ const bodyHtml = await renderCardBody(body);
   data-body={body}
   data-flip-title={title}
   data-alt={imageAlt}
-  aria-label={`${title}：点击放大查看`}
+  aria-label={lang === 'zh' ? `${title}：点击放大查看` : `${title}: Click to enlarge`}
 >
   <span class="flip-card__front">
     {image ? (
