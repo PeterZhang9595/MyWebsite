@@ -90,7 +90,9 @@ test('键盘可在图片浮层翻面，Tab 不会跳到背景或不可见的卡�
   await expect(dialog).toHaveAttribute('data-state','flipped');
   await expect(dialog.getByRole('region')).toBeFocused();
   await page.keyboard.press('Shift+Tab');
-  await expect(dialog.locator('button')).toBeFocused();
+  await expect(dialog.getByRole('button', { name: '看正面', exact: true })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(dialog.getByRole('button', { name: '关闭', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(card).toBeFocused();
 });

@@ -13,6 +13,8 @@ environment. 网站基础版本的依赖和验证命令已经在本文后半部�
 
 ## Related documents
 
+2026-12-29 本地写作使用同级 WritingStudio 与 website。工作室需要网站的 `src/content` 和已安装的网站依赖，停用独立 Notes 仓库。各栏目下的 `.studio/` 只存本机文件，换机时需另行复制。详见[存储实施路线](../implement-roadmap/2026-12-29-studio-storage.md)。
+
 - [Source requirement](../requirements/2026-09-03-environment-setup.md)
 - [Implementation roadmap](../implement-roadmap/2026-09-03-environment-setup.md)
 - [Testing strategy](../testing-strategies/2026-09-03-testing-strategy.md)

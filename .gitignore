@@ -19,6 +19,8 @@ Thumbs.db
 /tests/studio/
 /backups/
 **/.history/
+# 工作室私稿、附件、发布基准和旧库备份，位于 Astro 语言目录之外
+/src/content/*/.studio/
 /website-private-archive*/
 *.bundle
 /.env
